@@ -67,8 +67,13 @@ The connector hard-deletes only lines, blocks, product prices and comments (`del
   the menu; `displayQuoteAmount: false` on the deal removes them all. A link from an html block to
   another page of the deal opens in a **new tab** (`target="_blank"` with `?q=`): the block's frame
   cannot reach the parent page, so it cannot switch the page in place. Measured November 2026.
-- **No per-deal setting hides the quotation number** (`Q-YYYY-NNNN`) on the client page: as of
-  September 2026 the quotation carries `number` and `hide`, and neither removes it from the header.
+- **Nothing hides the quotation number** (`Q-YYYY-NNNN`) under the title on the client page: the quotation's
+  `number` and `hide` do not, and the account setting Settings › Deals « Do not display numbering for quotations »
+  (`numberingSetting.hideQuotationNumbering`) hides it in the editor but is ignored by the client page's header block
+  (measured November 2026). When a client insists, a rule in a `<style>` in both text fields of the legal block
+  (`other` and `legalText`, beside the print rule) does it:
+  `[data-block-type="header"] p.text-sm.leading-5{display:none!important}`. It breaks if the header's markup changes:
+  re-check it after a platform release.
 
 ## Custom fields (data)
 
