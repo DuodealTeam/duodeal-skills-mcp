@@ -126,7 +126,8 @@ driven by the quote, not by your code. Say which one you built.
 ## 5. A multi-step journey (one block)
 
 There is no way to read another block's state, so all the steps live in one block and you
-show/hide them yourself. The step number belongs in the state, so a client who comes back
+show/hide them yourself (a block can still nudge another to repaint, or open another page of
+the deal in a new tab: SKILL.md « One journey, one block »). The step number belongs in the state, so a client who comes back
 lands where they left off — and the PDF prints the step they reached.
 
 ```javascript

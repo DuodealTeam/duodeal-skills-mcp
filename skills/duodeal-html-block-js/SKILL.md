@@ -265,6 +265,18 @@ Splitting it across blocks means inventing your own bridge between iframes: noth
 supports it, it does not survive the PDF render, and each block saves its own partial
 record.
 
+What does work between blocks, on the client page (measured December 2026):
+
+- **A signal, not a state.** One block can tell another to repaint with
+  `window.parent.frames[i].postMessage(...)` (loop over the frames, the receiver checks the
+  message's shape). Unsupported and absent from the PDF: use it to refresh a view, never to
+  carry the answers.
+- **Scrolling the page.** `element.scrollIntoView()` inside a block scrolls the client
+  page itself, so a « Go to the form » link can land on another block.
+- **Another page of the deal** opens only in a new tab:
+  `<a target="_blank" href="https://duodeal.app/quotations/deal/{DuoDeal.deal.uid}?q={id}">`,
+  `id` from `DuoDeal.quotations`. The page cannot switch tabs by itself.
+
 ### Who writes what, and where it lands
 
 The same methods write to two different places; Duodeal routes it, you never choose:

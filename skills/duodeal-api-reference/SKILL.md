@@ -62,6 +62,7 @@ given in the cell.
 | Org | `/users`, `/user-groups`, `/filter-views` | `get_current_user`, `list_users`, `get_user`, `get_user_activity` — **no `create_user`**: account creation belongs to the account's admin, in the Duodeal interface |
 | Webhooks | `/webhooks` (off-spec, verified 2026-07-23) | `list/get/create/update_webhook` — **no `delete_webhook`**: repoint or disable it with `update_webhook`, or delete it in the app |
 | Collab | `/pins`, `/comments/{uuid}` | `list_quotation_pins`, `create_pin`, `add_pin_comment`, `list_pin_comments`, `update_comment`, `delete_comment` (`quotation_uuid` from `get_quotation`) — ⚠️ `create_pin` and `add_pin_comment` **send an email** to the deal contact/owner: ask before calling them |
+| Notifications | none (Settings → Notifications, per user) | Each user chooses the emails Duodeal sends **them**: « A client opens a proposal » (at most once a day per visitor) and « A client comments », each an Email toggle. Clients are always told about the rep's comments and signatures; no setting stops that. Checked December 2026 |
 | Company / numbering | `/companies`, numbering settings | `get_company`, `update_company`, `update_numbering_setting` — fill only what is empty, never overwrite an existing setting |
 | Statistics | engagement + amounts | `get_deal_access_statistics` / `get_quotation_access_statistics` (views and time, **no amounts**) · `get_deals_amounts_summary` / `get_quotations_amounts_summary` (amounts, **no view counts**) |
 
