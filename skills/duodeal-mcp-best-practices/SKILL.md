@@ -97,6 +97,7 @@ Native blocks carry the sender's identity, the signature and the legal notices: 
 - Covers/full-bleed at `width:100%` and `border-radius:0`, validated against the client view (not the editor card, which has a radius and a clip that are absent on the client side).
 - Portrait shot in a landscape frame: `object-fit:contain` on a white background, never `cover` (which crops and zooms).
 - Video: check that the embed is allowed, opaque branded poster over an `about:blank` iframe, inject the embed URL (autoplay, playsinline) when the poster is clicked.
+- Video hosted in the account (an MP4 of your own, no YouTube or Vimeo): upload it with `prepare_media_uploads` then `curl -F "file=@<path>"`, which takes files up to 50 MB (`create_media` stops near 4 MB). Show it with a native `<video src poster controls playsinline preload="metadata">`, and lay a transparent full-frame `<button onclick="…play();this.remove()">` over it: a play button drawn on the cover is only an image, so without the overlay a click on it does nothing. Call `DuoDeal.autoResize()` again on `loadedmetadata`, write the duration label as the player shows it (it rounds down: 4:13, not 4:14), and give the printed version the cover image and the video's URL instead of the player (measured November 2026).
 
 ## PDF export: A4, 10 mm margins, no section cut in two
 
