@@ -145,6 +145,12 @@ render(); DuoDeal.onUpdate(render);
 
 - **In a template, name the quotation by its title or `'primary'`, never by its id**: a
   deal made from the template copies the titles, but its quotations get new ids.
+- **Same for a line: find it by its `productTitle` (or its product) at run time, never by an id
+  written into the block.** A template made from a deal, and every deal made from that template,
+  get **new line ids** (measured December 2026); the copy keeps each line's title, its
+  `clientQuantity` limits, its option state and its photos. A block that calls
+  `setQuantity(134112, q)` works on the deal it was written on and nowhere else:
+  `var l = DuoDeal.lines.find(function (x) { return x.productTitle === NAME; })`, then `l.id`.
 - **What a block sees**: the client page gives the deal's non-hidden quotations; a **share
   link only its own** (`getQuotation('primary')` can be `null` there: plan for it); the
   builder loads the other quotations a moment after opening, then fires `onUpdate`; the PDF
@@ -193,7 +199,7 @@ Rules (the server checks them again on the client page):
 - **Products** only from the editor. On the client page, offer the products as **option
   lines** the rep put in the table, and take them with `selectOption`.
 - **Quantities** only on lines marked « The client can change the quantity »: set
-  `clientQuantity: 1` (and `quantityMin` / `quantityMax` / `quantityStep` when the menu has
+  `clientQuantity: true` (a boolean: `1` gets a 500; and `quantityMin` / `quantityMax` / `quantityStep` when the menu has
   limits) on those lines with the line tools **before** wiring the block. A configurator
   that lets the client pick « how many » calls `setQuantity` on them; the native table
   (even hidden and kept in the total), the totals and the signature amount follow. The

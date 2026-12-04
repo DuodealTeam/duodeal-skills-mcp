@@ -17,7 +17,7 @@ Duodeal is a B2B SaaS that turns quotes into **interactive HTML selling pages**,
 
 | The user wants | Skill |
 |---|---|
-| Set up an account, get started, first time, "onboard me", no `DUODEAL-CONTEXT.md` yet, first template | **duodeal-onboarding** |
+| Set up an account, get started, first time, "onboard me", "resume my onboarding", no `DUODEAL-CONTEXT.md` yet, first template, first proposal from a quote they already send, "check my templates", the account's own rules (Settings › AI) | **duodeal-onboarding** |
 | Create, duplicate or deliver a quote; start from a template; add a 2nd quotation; product catalog; customers | **duodeal-quote-building** for the structure (deal, quotation, lines), **then always duodeal-quote-design** for the content blocks |
 | The content of **every** quote, whatever the wording ("create a quote", "use the full power of the tool", "a beautiful / premium quote"); a real selling page; turn a raw quote into a visual proposal; **rework an existing quote** — restyle it, rewrite a block's HTML, add/remove a section, edit the price table | **duodeal-quote-design** |
 | A deal, quote or page **built from a document**: a PDF, a PowerPoint, a Canva or Keynote export, an old quote ("create a deal from this PDF"); a designer's deck to rebuild (`.ai`, "the designer's file"); images missing or blurry after an import; a block that "does not look like the design"; checking a transposed block on mobile | **duodeal-deck-to-blocks** (ask for the `.pptx` first, inventory every image) |

@@ -99,7 +99,7 @@ partir de la session **suivante**. Le message le dit.
 
 | Skill | Rôle |
 | --- | --- |
-| `duodeal-onboarding` | Premier lancement : connexion, questions de contexte, paramétrage du compte, écriture du `DUODEAL-CONTEXT.md`, premier template |
+| `duodeal-onboarding` | Premier lancement, en six étapes visibles et reprenables : connexion, questions de contexte (ou un devis déjà envoyé), paramétrage du compte, écriture du `DUODEAL-CONTEXT.md` et des règles du compte (Paramètres › IA), premier template (ou celui déjà livré sur le compte, lu et vérifié), première vraie proposition ; « vérifie mes modèles » à tout moment |
 | `duodeal-mcp-best-practices` | Règles d'or et check-list de rendu : garder header + contacts natifs, blocs qui survivent à l'éditeur & au PDF, prix/devises, garde-fous d'écriture |
 | `duodeal-quote-building` | Créer un devis de A à Z : client → deal → lignes → branding → CGV → les 2 liens à livrer |
 | `duodeal-quote-design` | Devis **design** en HTML : design system, structure narrative, squelettes de blocs, reprise d'un devis existant, check-list de livraison (+ `references/`) |

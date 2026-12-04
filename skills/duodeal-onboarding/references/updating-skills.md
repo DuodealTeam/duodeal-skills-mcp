@@ -1,5 +1,7 @@
 # Keeping the Duodeal skills up to date
 
+> **Skills served by the Duodeal connector** (read with `get_duodeal_skill`, nothing installed on the machine) are current at every session: nothing on this page applies, and the context file says `Skills Duodeal : servies par le connecteur`. What follows is for an install made as a **copy** on the machine.
+
 These skills are **copied** out of the public repo, not cloned: the install prompt clones
 into a temporary folder, copies `skills/`, then deletes the clone. There is therefore **no
 git remote on the client's machine and nothing to `git pull`** — refreshing means redoing
