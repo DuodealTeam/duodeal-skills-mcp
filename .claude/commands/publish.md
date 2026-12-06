@@ -41,21 +41,11 @@ Steps:
    are currently running as (e.g. `Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>`) —
    never hardcode an older model name.
 6. `git push`.
-7. Confirm the short hash and the new version, then hand me this, ready to paste to the team:
-
-   > Update my Duodeal plugins to the latest published version.
-   >
-   > Run these in order (skip any that report the plugin isn't installed, and say which you skipped):
-   >
-   > `claude plugin marketplace update duodeal-marketplace`
-   > `claude plugin update duodeal@duodeal-marketplace`
-   > `claude plugin marketplace update duodeal-internal-marketplace`
-   > `claude plugin update duodeal-internal@duodeal-internal-marketplace`
-   >
-   > Important: the plugin@marketplace form is required — the bare plugin name fails with "not found".
-   >
-   > Then tell me which plugins actually moved (old version → new version), and remind me to
-   > restart Claude Code for it to take effect.
+7. Confirm the short hash and the new version. **Nothing to send to the team** (since 2026-12-06):
+   auto-update is on for both Duodeal marketplaces on the team's machines, so each person gets the new
+   version at their next Claude Code start, and only if `version` was bumped (step 3). Someone who
+   reports an old version, or needs it before restarting, runs `/duodeal-internal:update-plugins`
+   (its step 0 also turns auto-update on).
 
 A client who installed the skills as a COPY (no git remote) does not update this way: that is
 `install/PROCEDURE.md` and the `duodeal-skills-update.sh` hooks. This command is for the team.
