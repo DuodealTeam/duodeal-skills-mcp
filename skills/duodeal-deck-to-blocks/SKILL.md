@@ -123,9 +123,9 @@ slide IS the unit. What works, measured on a full pitch deck (September 2026):
   against the source box, and shrink the ones that overflow, iterating until nothing moves. Group
   the texts that must share a size (two columns read as one table, a row of card titles).
 - **The title slide as the native cover: plan for the crop.** The header block's frame is the
-  page width by `coverHeight` (at most 640 px, see **duodeal-v2-blocks**), drawn with
-  `object-fit: cover`. A 16:9 slide used as the cover therefore shows only its middle band on a
-  wide screen (about 4:1 at 2560 px), and the logo or title in its top or bottom third
+  content column's width (the window minus the side menu, see **duodeal-v2-blocks**) by
+  `coverHeight` (at most 640 px), drawn with `object-fit: cover`. A 16:9 slide used as the cover
+  therefore shows only its middle band on a wide screen (about 3.4:1 at 2560 px), and the logo or title in its top or bottom third
   disappears. Keep the logos and words of the cover inside the middle third of its height, or
   compose the picture on a canvas shaped for the frame, and look at it at 1440 and 2560 px.
 - **A band is a slide with another height.** For a link out, a testimonial or a video, use the
