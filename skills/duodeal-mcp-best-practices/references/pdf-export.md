@@ -141,6 +141,32 @@ Inside the blocks:
   print rule (a custom property crosses the shadow DOM, a selector does not).
 - Titles keep `break-after:avoid`, and no `loading="lazy"`.
 
+### A report in the source's landscape format (tables, one section a page)
+
+When the client's own document is a landscape report (a monthly investor report, a portfolio
+review: US Letter 11 × 8.5 in or A4 landscape, dense tables), print at **that size** and keep the
+content flowing, with these measured constraints:
+
+- **Same side margins on every page.** The engine lays out the whole document at one width,
+  page 1's, then scales each page to fit. A full-bleed cover (`@page:first{margin:0}`) with
+  margined pages after it cuts off the right edge of every later page. For a full-bleed cover,
+  set the side margins to 0 on every page, keep only top and bottom margins
+  (`@page { size: 11in 8.5in; margin: 9mm 0 12mm 0; } @page:first { margin: 0; }`), and give the
+  content its side room with padding inside the blocks.
+- **Calibrate on the export, never by calculation.** With side margins 0 on an 11 in page, one
+  CSS px printed at 0.6 pt (a 1,320 px layout width). The factor moves with the margins and the
+  page width, so a cover height or a rows-per-page count is measured on the exported PDF after
+  each margin change.
+- **Page numbers in the margin boxes**, padded off the edge: `@bottom-left { content: "…"; padding-left: 11mm; }`
+  and `@bottom-right { content: "Page " counter(page) " of " counter(pages); padding-right: 11mm; }`.
+- **Paper-only columns and rows** through custom properties set in the carrier's print rule
+  (they cross the shadow DOM): a secondary column is `display:var(--x-paper-cell,none)` with
+  `--x-paper-cell:table-cell` on paper; rows past the first screenful are
+  `display:var(--x-paper-row,none)` with `--x-paper-row:table-row` on paper. The screen stays
+  calm, the PDF stays complete. Repeat the header row on each page (`thead{display:table-header-group}`).
+- Verify: every page has the source's size (792 × 612 pt for US Letter landscape), and every
+  text box sits inside the margins on every page (`page.get_text("dict")` bounding boxes).
+
 ### Verify on the artefact
 
 Export, then check: every page is **842 × 475 pt**; the page count is the number of slides plus

@@ -415,6 +415,11 @@ Full working example in **[references/recipes.md](references/recipes.md)**.
   call this after any **asynchronous** DOM change, and **always at the end of the block**
   (mandatory rule of the other skills):
   `<script>try{if(window.DuoDeal&&DuoDeal.autoResize){DuoDeal.autoResize()}}catch(e){}</script>`
+  **It measures every element, including what an inner scroll box hides**: a long table put in a
+  `max-height` + `overflow:auto` box makes the block as tall as the whole table (measured: 170 rows
+  in a 600 px box gave a 6,389 px block, mostly empty). Never wrap long content in its own scroll
+  box: show the first rows (about 25) and a « Show all » button that reveals the rest and calls
+  `DuoDeal.autoResize()`. A horizontal `overflow-x:auto` wrapper for a wide table on a phone is fine.
 
 ## 6. Copy buttons and outside services
 
