@@ -27,6 +27,9 @@ which route you took.
 ## Fundamentals
 
 - **Base URL**: `https://api.duodeal.app/api` (override: env `DUODEAL_BASE_URL`)
+- **Official documentation**: https://duodeal.readme.io, the page the app links under Settings › Integrations, next to
+  the API token. It is the one link to give a developer or an IT team (in a quote, an email); this skill is for the
+  assistant, not for them.
 - **Auth**: header `X-API-KEY: <uuid>` — the RAW UUID, **never** a `Bearer` prefix
 - **Content-Type**: `application/json` for every POST/PUT
 - **IDs**: integers for resources; **UUID v7** for public links (deal `uid`, quotation `uuid`, pins)

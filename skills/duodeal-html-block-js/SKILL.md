@@ -420,6 +420,14 @@ Full working example in **[references/recipes.md](references/recipes.md)**.
   in a 600 px box gave a 6,389 px block, mostly empty). Never wrap long content in its own scroll
   box: show the first rows (about 25) and a « Show all » button that reveals the rest and calls
   `DuoDeal.autoResize()`. A horizontal `overflow-x:auto` wrapper for a wide table on a phone is fine.
+- **Collapsible content (an FAQ, details on demand).** Keep every answer in the HTML, open, and collapse it **by
+  script, in the client page only**: the visual editor runs no script, so the user can still read and edit every
+  answer there, and a PDF cannot be clicked, so it must print them all. In the script: return early in the PDF
+  (`document.host` exists there, see §1) and when `matchMedia('print').matches`; mark each question (e.g.
+  `data-faq-q`) and hide the element right after it; add the + marker and `role="button"`/`tabindex="0"` from the
+  script, so the static page carries no dead control; toggle on click and Enter, then call `DuoDeal.autoResize()`;
+  open everything again on `window` `beforeprint` (the reader's own Print). Never `<details>`: closed, it prints
+  closed and hides the answers in the editor.
 
 ## 6. Copy buttons and outside services
 
