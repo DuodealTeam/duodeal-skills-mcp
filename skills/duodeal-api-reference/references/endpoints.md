@@ -5,8 +5,8 @@ Format: `METHOD /path` — summary. **Req** = required fields; **Opt** = notable
 
 ## Companies
 
-- `GET /companies/{id}` — Resp: `id, name, logo, cover, country, siren, address, address2, postCode, city, companySize, currency, currencyFormat, archive, showUnboarding, dealSettings, numberingSetting`.
-- `PUT /companies/{id}` — Opt: `name, country, siren, address, address2, postCode, city, companySize, currency, currencyFormat, showUnboarding, dealSettings, setLogo, setCover`. **Note**: `setLogo`/`setCover` = base64 to set/replace, or the literal `"remove"` to delete; omit = unchanged. ⚠️ in practice: send **RAW base64 PNG** (a data URI is silently ignored — 200 OK with nothing persisted). `companySize` ∈ `1|2-10|11-50|51-200|201-500|500+`. **Never overwrite an existing logo/banner: only set it if absent.**
+- `GET /companies/{id}` — Resp: `id, name, logo, cover, country, siren, address, address2, postCode, city, state, companySize, currency, currencyFormat, archive, showUnboarding, dealSettings, numberingSetting`.
+- `PUT /companies/{id}` — Opt: `name, country, siren, address, address2, postCode, city, state, companySize, currency, currencyFormat, showUnboarding, dealSettings, setLogo, setCover`. **Note**: `setLogo`/`setCover` = base64 to set/replace, or the literal `"remove"` to delete; omit = unchanged. ⚠️ in practice: send **RAW base64 PNG** (a data URI is silently ignored — 200 OK with nothing persisted). `companySize` ∈ `1|2-10|11-50|51-200|201-500|500+`. **Never overwrite an existing logo/banner: only set it if absent.**
 
 ## Custom Fields
 
@@ -26,7 +26,7 @@ Format: `METHOD /path` — summary. **Req** = required fields; **Opt** = notable
 ## Customers
 
 - `GET /customers` — paginated + filters (`filters[email][endsWith]`, `filters[customerCompany.name][contains]`). Resp: `id, number, firstName, lastName, fullName, email, phone, civility, jobTitle, customerCompany, billingAddress, deliveryAddress, differentDeliveryAddress, customFields, archived, isDeletable`.
-- `POST /customers` — everything optional: `firstName, lastName, email, civility, phone, jobTitle, billingAddress{country,address,postCode,city}, differentDeliveryAddress, deliveryAddress (required if different=true), customerCompany{id}, customFields`. `number` is auto-generated.
+- `POST /customers` — everything optional: `firstName, lastName, email, civility, phone, jobTitle, billingAddress{country,address,postCode,city,state}, differentDeliveryAddress, deliveryAddress (required if different=true), customerCompany{id}, customFields`. `number` is auto-generated.
 - `GET|PUT|DELETE /customers/{id}` — PUT: same + `archived`; `customerCompany` = `{id}` or `null` to unlink. DELETE only if no linked deal.
 
 ## Deals
