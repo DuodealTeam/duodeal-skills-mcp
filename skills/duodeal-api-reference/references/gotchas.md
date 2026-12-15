@@ -71,7 +71,7 @@ The connector hard-deletes only lines, blocks, product prices and comments (`del
   `number` and `hide` do not, and the account setting Settings › Deals « Do not display numbering for quotations »
   (`numberingSetting.hideQuotationNumbering`) hides it in the editor but is ignored by the client page's header block
   (measured November 2026). When a client insists, a rule in a `<style>` in both text fields of the legal block
-  (`other` and `legalText`, beside the print rule) does it:
+  (`other` and `legalText`) does it:
   `[data-block-type="header"] p.text-sm.leading-5{display:none!important}`. It breaks if the header's markup changes:
   re-check it after a platform release.
 

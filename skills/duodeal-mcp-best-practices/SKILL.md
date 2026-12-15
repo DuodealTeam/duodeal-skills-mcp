@@ -25,7 +25,7 @@ One failed item = redo the quote.
 4. **Every HTML block ends with `DuoDeal.autoResize()`** and stays presentable once its `<style>` tags are stripped (everything styled inline, no decorative `<script>`).
 5. **`builderVersion` 2 enabled**, language and currency set at deal level, without touching the account settings. A quotation from `create_quotation` is born V2; `create_deal`/`update_deal` accept no language and no currency. Check what you have on the **`builderVersion` field** in `get_quotation` (`builderVersion == 2`, **not** the mere presence of `blocks[]` — blocks can sit on a `builderVersion: 1` quote, which then opens in the old V1 editor): a V1 quote is switched with `update_quotation` `builder_version: 2`; language and currency are set through REST or in the app, saying which.
 6. **No `{{...}}` placeholder left, and no em dash in a product title**, rendering verified on the PDF export and the rendered page (not on code reading alone). ⚠️ No connector tool returns a render: look yourself, or ask the user to look and say you have not seen it. ⚠️ **But opening the CLIENT link counts as a prospect visit** (see the tracking rule below): decide with the user before you open it.
-7. **The PDF exports in A4, with margins, no section cut in two.** Left alone, the export is US Letter with no margins. One `<style>` in the `title` of the first title line fixes it, through the connector: see **PDF export** below.
+7. **The PDF comes out on the right paper, whole.** The platform prints A4 or US Letter (the deal's `page_size`) with margins, page numbers and no section cut in two by itself: add **no** print rule. What stays yours: the paper when the default is wrong, titles inside html blocks, a deck's slide-size pages, and looking at the PDF. See **PDF export** below.
 
 **Recommended, not blocking.** Follow the client's preference first (`DUODEAL-CONTEXT.md`, their existing quotes):
 
@@ -99,30 +99,31 @@ Native blocks carry the sender's identity, the signature and the legal notices: 
 - Video: check that the embed is allowed, opaque branded poster over an `about:blank` iframe, inject the embed URL (autoplay, playsinline) when the poster is clicked.
 - Video hosted in the account (an MP4 of your own, no YouTube or Vimeo): upload it with `prepare_media_uploads` then `curl -F "file=@<path>"`, which takes files up to 50 MB (`create_media` stops near 4 MB). Show it with a native `<video src poster controls playsinline preload="metadata">`, and lay a transparent full-frame `<button onclick="…play();this.remove()">` over it: a play button drawn on the cover is only an image, so without the overlay a click on it does nothing. Call `DuoDeal.autoResize()` again on `loadedmetadata`, write the duration label as the player shows it (it rounds down: 4:13, not 4:14), and give the printed version the cover image and the video's URL instead of the player (measured November 2026).
 
-## PDF export: A4, 10 mm margins, no section cut in two
+## PDF export: the platform does the paper; you write no print rule
 
-The client's "Download PDF" exports **US Letter with near-zero margins** and slices sections
-wherever a page ends, unless the quote carries a print rule. The same rule removes the dark gradient the platform paints over the bottom of the cover (client view and PDF). **Before you write or change that
-rule, read [references/pdf-export.md](references/pdf-export.md) whole**: it holds the exact
-`<style>` to copy verbatim and the measured reasons behind each line. What you must never get
-wrong, even before opening it:
+Since 15/12/2026 every proposal's PDF (the download and the signed copy) comes out on the
+**deal's paper, A4 or US Letter**, with 10 mm margins, page numbers, a link back to the live
+proposal, no block, price row, totals box or title cut from what follows, the price table sized
+for paper and the cover without a dark gradient, **with nothing in the quote's content**. Read
+[references/pdf-export.md](references/pdf-export.md) before you touch the paper, the page breaks
+or the fonts of a PDF. What you must never get wrong, even before opening it:
 
-- **The carrier is the `title` of the FIRST `lineType:"title"` line of the first VISIBLE price
-  table** (or, with no price table, the visible `legalnotice` block's `other` field), never an
-  `html` block: a `@page` rule inside an html block never reaches the printed page.
-- **One rule per carrier**; a **template** carries it twice (first title line AND `legalnotice` →
-  `other`), so a rep who rebuilds the table does not fall back to Letter. A hidden carrier
-  carries nothing.
-- **Titles inside html blocks** need inline `break-after:avoid` / `break-inside:avoid`: the page
-  rule never reaches their shadow DOM. **Fonts** for the PDF are declared in the root document
-  too (same carrier).
-- **A4 for a document, slide-size pages for a deck.** A quote built from a presentation (a 16:9
-  deck, a replica, or a deck reworked into a web page) prints at the slide's size, 297 × 167.5 mm,
-  one slide per page, like a PowerPoint exported to PDF; never on A4. See references/pdf-export.md
-  → "Pick the paper".
-- **Verify on the artefact**: 595 × 842 pt on every page (842 × 475 pt for a deck), nothing touching the edge, no title
-  alone at the foot of a page. If you cannot measure the PDF, ask the user and say you have not
-  seen it. On a quote the client already has, add the rule only when asked.
+- **Never add the old print rule** (`/*dd-print-vN*/`, `@page { size: A4 … }`) to a line title or
+  to the legal notice. Quotes that still carry it keep it, harmlessly; remove it only when asked.
+- **The paper is a deal setting**: `page_size` (`"a4"` | `"letter"`) on `create_deal` /
+  `update_deal`. A new deal follows the account's country; a deal from a template keeps the
+  template's. Never a `@page` rule for A4 or Letter: the deal setting wins over it.
+- **Titles inside html blocks** need inline `break-after:avoid` / `break-inside:avoid`: the
+  platform keeps the block whole but never reaches inside its shadow DOM. **Fonts** for the PDF
+  are declared in the root document (the visible `legalnotice` block's `other`).
+- **Slide-size pages for a deck.** A quote built from a presentation (a 16:9 deck, a replica, or a
+  deck reworked into a web page) prints at the slide's size, 297 × 167.5 mm, one slide per page,
+  like a PowerPoint exported to PDF; never on A4. That paper still comes from a rule in the quote
+  (first title line, or the visible `legalnotice` → `other`, never an html block), and the platform
+  then keeps it. See references/pdf-export.md → "Pick the paper".
+- **Verify on the artefact**: 595 × 842 pt on every page for A4, 612 × 792 pt for US Letter
+  (842 × 475 pt for a deck), nothing touching the edge, no title alone at the foot of a page. If
+  you cannot measure the PDF, ask the user and say you have not seen it.
 - **Copy that points at the screen is false on paper** ("click here", "top right of this page").
 - **Choose what the PDF keeps, and attach full documents** (the download and the signed copy are
   the same render): a `pdfviewer` prints only its file name, so a contract shown in it is not in the

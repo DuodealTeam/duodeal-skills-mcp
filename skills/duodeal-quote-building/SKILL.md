@@ -78,9 +78,10 @@ result: both links are rebuilt by hand from the deal `uid` / `id` and the quotat
   lines (`productTitle`, `unitPrice`, `quantity`, `unity_id`, HTML `description` —
   **required** on `lineType: "normal"`), then `subtotal`.
 - **Every** line carries a `tax_id`, including the `title` and `subtotal` ones (otherwise 400).
-- **The FIRST `title` line also carries the print rule**, so the PDF exports in A4 with margins
-  instead of US Letter: prepend the `<style>` from **duodeal-mcp-best-practices** → PDF export to
-  that line's `title` when you create it, then check the export's page size before delivering.
+- **No print rule in the lines.** The PDF prints on the deal's paper (`page_size`, A4 or US
+  Letter, set on `create_deal` / `update_deal`) with margins and no section cut: put no `<style>`
+  in a line `title`, and check the export's page size before delivering
+  (**duodeal-mcp-best-practices** → PDF export).
 - **Discounts**: a `normal` line with a negative `unitPrice`, OR `discount` + `discountType`
   (`percentage`/`amount`) on the line — `lineType: "discount"` does not exist.
 - `option: true` → an optional line: the client adds or removes it from the client view, and it

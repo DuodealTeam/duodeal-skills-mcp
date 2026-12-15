@@ -264,15 +264,15 @@ Check on the LIVE quotation before delivering — one failing item = not done:
    is a manual copy to re-check after any line edit.
 7. No "—" in a product title, no ★, no forgotten `{{…}}` placeholder, and **no `<!-- … -->` comment** left in
    any block (rule 10) — check the block `code` you sent, not the rendered text.
-7bis. **The PDF exports A4** (595 × 842 pt on every page, 10 mm margins, no section cut in two,
+7bis. **The PDF exports on the deal's paper** (A4: 595 × 842 pt on every page, 10 mm margins, no section cut in two,
    and no title left alone at the foot of a page: section heads in html blocks carry
    `break-inside:avoid` + `break-after:avoid` inline, with no empty spacer before their content):
-   the print rule sits in the first title line's `title`, never in an html block
+   the platform prints the paper, margins and page breaks itself, so write no print rule
    (**duodeal-mcp-best-practices** → PDF export). No copy that points at the screen ("the
    button at the top right of this page"): it is false on paper.
    **No shadow on paper**: Apple's PDF viewer (Preview, Quick Look) draws every blurred
    `box-shadow` as a flat tinted rectangle, darker where two overlap, while Chrome shows the
-   same PDF correctly. Keep screen shadows discreet and switch them off for print: the page's print rule already does it for the native
+   same PDF correctly. Keep screen shadows discreet and switch them off for print: the platform already does it for the native
    blocks; an html block prints in its own root, out of that rule's reach, so a block that has a
    shadow carries the same declaration itself, at its top: `<style>@media print{*{box-shadow:none !important}}</style>`.
    It is the one print-only `<style>` a block may carry (step 1): the screen never reads it
