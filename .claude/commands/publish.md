@@ -31,8 +31,9 @@ Steps:
 4. Safety check before staging: `git status --short | grep -i secret` must be empty, and no API
    key, client name or account id may enter this repo — these skills install on client machines.
 4bis. Print rules: the A4 print rule (`dd-print-vN`, formerly `assets/print-rules.css`) was retired on
-   2026-12-15 (DUO-367): the platform prints A4 or US Letter, margins and page breaks by itself. Never
-   re-add it, nor a copy of it in a reference. The deck rule `skills/duodeal-mcp-best-practices/assets/print-rules-deck.css`
+   2026-12-15 (DUO-367): the platform prints A4 or US Letter, margins and page breaks by itself, and
+   since 2026-12-16 (DUO-577) the paper (16:9 included), orientation, frames and what prints are print
+   settings and a block's `media`. Never re-add it, nor a copy of it in a reference. The deck rule `skills/duodeal-mcp-best-practices/assets/print-rules-deck.css`
    stays, and its inline copy in `references/pdf-export.md` must equal it.
 5. `git add -A`, then commit with a message describing what got BETTER for whoever uses the
    skills (not "update files"). End it with the Co-Authored-By trailer for the Claude model you

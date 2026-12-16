@@ -23,9 +23,15 @@ On the quotation: `builderVersion: 2`, `blocks: [...]` (+ `groupId`/`versionNumb
 for versioning). Each block:
 
 ```json
-{"id": "<UUID>", "type": "wysiwyg", "version": 1, "visible": true,
+{"id": "<UUID>", "type": "wysiwyg", "version": 1, "visible": true, "media": "all",
  "title": "", "showTitle": true, "layout": {"columns": 1, "rows": 1}, "data": {...}}
 ```
+
+`media` is where a visible block shows (since 16/12/2026): `"all"` (default: the client page and
+the PDF), `"screen"` (the page only: left out of the PDF, the signed copy and the browser print) or
+`"print"` (the PDF and the print only). Set it with `update_quotation_block`, also on a locked
+block. A pricing block left out of the PDF still counts in the totals. Older blocks lack the key
+(= `"all"`).
 
 `data` per type — the main ones:
 

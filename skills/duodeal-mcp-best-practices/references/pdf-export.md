@@ -5,35 +5,54 @@ Read it before you touch the paper, the page breaks or the fonts of a quote's PD
 
 **Since 15/12/2026 every proposal prints well with nothing in its content** (DUO-367): the client's "Download PDF" and the signed copy come out
 
-- on the **deal's paper, A4 or US Letter**, with **10 mm margins**. The paper is a deal setting: `page_size` (`"a4"` or `"letter"`) on `create_deal` / `update_deal`, « PDF paper size » in the deal's settings in the app. A new deal takes the account's country (US Letter for the US, Canada, Mexico, the Philippines, Chile, Colombia, Venezuela, Puerto Rico; A4 elsewhere); a deal made from a template or copied keeps its source's;
+- on the **deal's paper, A4, US Letter or a 16:9 slide**, with **10 mm margins**. The paper is a deal setting: `page_size` (`"a4"`, `"letter"` or `"slide"`) on `create_deal` / `update_deal`, « Paper » in the **Print** tab of the deal's settings in the app (« Print settings » below). A new deal takes the account's country (US Letter for the US, Canada, Mexico, the Philippines, Chile, Colombia, Venezuela, Puerto Rico; A4 elsewhere); a deal made from a template or copied keeps its source's;
 - with **no block, price row, totals box or title cut** from what follows (a native block taller than a page breaks where it must, never leaving half a page blank; a price-table section title never stays alone at the foot of a page);
-- with **page numbers** (« n / total », bottom right) and a **link back to the live proposal** at the end;
+- with **page numbers** (« n / total », bottom right) and a **link back to the live proposal** at the end, both on unless the print settings turn them off;
+- with **every price table starting a new page**;
 - with the **classic price table sized for paper** (narrow number columns, the description takes the width, product photos 88 px) and **no shadows**;
 - and the **header cover as uploaded**: the dark gradient over its bottom is gone, on screen and on paper.
+
+## Print settings: the deal sets them, each quote can override them (since 16/12/2026)
+
+Everything a client used to need a hidden rule for is now a setting (DUO-577). The **deal** holds the defaults, every quote of the deal follows them, and **one quote can set its own value for any option** (a proposal in 16:9 and, in the same deal, a contract quote in A4 portrait). In the app: the gear › **Print** tab, « Settings of: the whole deal / one quote »; or a quote card's « … » › « Print settings… ». A quote with its own settings shows a printer icon on its card.
+
+| Option | Values | Default | Connector |
+|---|---|---|---|
+| Paper | `a4`, `letter`, `slide` (16:9, 297 × 167 mm) | the account's country | deal `page_size`; quote `print_settings.pageSize` |
+| Orientation | `portrait`, `landscape` (the content fills the page width); ignored on `slide` | portrait | `print_settings.orientation` |
+| Block frames | `cards` (the card frame, as on screen), `flat` (no frame nor card background, tighter gap between blocks; each block keeps its inner padding) | cards | `print_settings.frames` |
+| Link page | the last page links to the live proposal | true | `print_settings.linkPage` |
+| Page numbers | « n / total », bottom right | true | `print_settings.pageNumbers` |
+
+- **Deal**: `create_deal` / `update_deal` with `page_size` and `print_settings {orientation, frames, linkPage, pageNumbers}`. Only the options sent change; an option sent as `null` goes back to its default. Read them in `printSettings` on `get_deal`.
+- **One quote**: `update_quotation` with `print_settings {pageSize, orientation, frames, linkPage, pageNumbers}`, the options that quote sets for itself. An option sent as `null` follows the deal again; `print_settings: null` makes the quote follow the deal for everything. `get_quotation` returns `printSettings` (its own values, `null` = follows the deal) and `effectivePrintSettings` (what it prints with).
+- **Templates** carry their settings, the deal's and each quote's, to the deals made from them.
+- **What prints, per block**: `media` on each block (`update_quotation_block`), next to the eye in the editor: `"all"` (default: page and PDF), `"screen"` (the client page only, left out of the PDF and the print) or `"print"` (the PDF and the print only). A price table left out of the PDF still counts in the totals. Allowed on a locked block, like `visible`. **This replaces the `@media print{#qv-block-<id>{display:none}}` rules** and the `HIDE` list of the documents block below: use `media: "screen"` for a block the PDF leaves out.
+- **The settings reach every print**: the client's « Download PDF », the copy stored at signature, and the browser's own print (Ctrl-P / Cmd-P on the client page and in the editor).
 
 **So never add the old print rule** (`<style>/*dd-print-vN*/@page { size: A4; … }</style>`) to a line title or to the legal notice, on a new quote, a template or a rework: it no longer does anything the platform does not. About 1,400 existing quotes and templates still carry it, from before. It is harmless (same values, and the deal's paper wins over its A4): **leave it where it is**, and remove it only when the user asks, since it is a write on a live quote. A template check no longer looks for it.
 
 **What is still yours:**
 
-1. **The paper**, when the default is wrong: `update_deal {page_size}`, never a `@page` rule for A4 or Letter (the deal setting wins over it).
-2. **Another paper than A4 or Letter** (a slide deck, a landscape report): the quote still sets it itself, with its own rule, and the platform then keeps that paper and its margins (see « Pick the paper » below). The carrier is the same as before: the `title` of the first `lineType:"title"` line of the first **visible** price table, or the **visible** `legalnotice` block's `other` field. Never an html block: a `@page` there never reaches the printed page (an html block prints in a shadow DOM, and shows in a sandboxed iframe on screen). One rule per carrier; a template carries it on both, so a rep who rebuilds the table keeps it. A hidden carrier carries nothing.
+1. **The paper, the orientation, the frames**, when the default is wrong: the print settings above (`update_deal`, or `update_quotation` for one quote of the deal), never a `@page` rule for A4, Letter, landscape or a 16:9 page with margins (the settings win over it).
+2. **A paper the settings do not give**: a deck printed **edge to edge** (one page per slide, no margin), a size of the client's own, a full-bleed cover. The quote still sets it itself, with its own rule, and the platform then keeps that paper and its margins (see « Pick the paper » below). The carrier is the same as before: the `title` of the first `lineType:"title"` line of the first **visible** price table, or the **visible** `legalnotice` block's `other` field. Never an html block: a `@page` there never reaches the printed page (an html block prints in a shadow DOM, and shows in a sandboxed iframe on screen). One rule per carrier; a template carries it on both, so a rep who rebuilds the table keeps it. A hidden carrier carries nothing.
 3. **Titles inside html blocks**: the platform keeps each html block whole when it fits on a page, but cannot reach inside it (shadow DOM). Every section head in an html block carries `break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid` **inline** on its wrapper, with no empty spacer between it and its content (or the spacer carries `break-after:avoid` too), as in **HTML blocks** (SKILL.md). A legal article title written as a styled paragraph (`<p style="font-weight:600">8. Exclusivity</p>`) carries `break-after:avoid` inline as well. A block that draws shadows switches them off on paper itself (**duodeal-quote-design**, step 7bis).
 4. **Fonts** of the html blocks, declared in the root document (« Fonts and the PDF » below).
-5. **Verify, always.** Download the PDF from the route in SKILL.md → Checking your work: **595 × 842 pt on every page** for A4, **612 × 792 pt** for US Letter, text off the edges, page numbers at the bottom right. Look at the pages too: each section whole, the totals with their table, and **the last lines of every page**: a title, a kicker or an article heading there, with its content on the next page, is a defect to fix in that html block before delivery. If you cannot fetch or measure a PDF, ask the user to download it and check the page size in their viewer, and say you have not seen it. A block taller than one page still breaks; that is expected.
+5. **Verify, always.** Download the PDF from the route in SKILL.md → Checking your work: **595 × 842 pt on every page** for A4, **612 × 792 pt** for US Letter (swapped in landscape), **842 × 473 pt** for the `slide` paper, text off the edges, page numbers at the bottom right. Look at the pages too: each section whole, the totals with their table, and **the last lines of every page**: a title, a kicker or an article heading there, with its content on the next page, is a defect to fix in that html block before delivery. If you cannot fetch or measure a PDF, ask the user to download it and check the page size in their viewer, and say you have not seen it. A block taller than one page still breaks; that is expected.
 6. **Copy that points at the screen is false on paper.** "The button at the top right of this page" or "click here" describes nothing in a PDF. Word it so it holds in both: "the comment button beside any section of the online proposal".
 
 ## Choose what the PDF keeps, and attach full documents
 
 **One PDF, two copies.** The client's "Download PDF" and the copy sent at signature are printed by the platform from the same render, so everything below shapes both. The signature stamp is the only part the signed copy adds. Measured on the download, 06/11/2026; the signed copy goes through the same render.
 
-**What prints by default**: every visible block, in page order, marketing included. And a **`pdfviewer` block prints only its title and the file name**: the document it shows on the page is **not** in the PDF (measured on a 45-page contract pack: the PDF carried the block title and the file name, nothing else). A client who signs contracts held in a viewer gets a signed PDF without the contracts.
+**What prints by default**: every visible block, in page order, marketing included, except the blocks set to `media: "screen"` (« Print settings » above). And a **`pdfviewer` block prints only its title and the file name**: the document it shows on the page is **not** in the PDF (measured on a 45-page contract pack: the PDF carried the block title and the file name, nothing else). A client who signs contracts held in a viewer gets a signed PDF without the contracts.
 
 **The recipe: one html block, [assets/pdf-documents-block.html](../assets/pdf-documents-block.html).** On screen it shows one line and loads nothing else. In the PDF it hides the blocks you list, removes its own card and prints the document pages, one image per page, where the block sits. The viewer stays on the page for reading, and the signature block's `consents` keep linking to it (`termsBlockId`).
 
 1. **Ask which sections are contractual.** A common choice: keep the parties (`header`, `contacts`), the scope and the price (the mission recap, the `pricing` block), the documents and the `signature` block; leave out the cover letter, references, FAQ, forms, next steps and any extra « Accept and sign » button blocks (`signature` in `mode: "button"`). The user decides.
 2. **Turn each PDF page into ONE image**: grey PNG, 16 levels, **110 dpi**, cropped to the page's content plus a small margin. About 55 KB a page (45 pages = 2.3 MB), sharp at reading size. With code execution: PyMuPDF `page.get_pixmap(dpi=110, colorspace=fitz.csGRAY, clip=rect)`, then Pillow `.quantize(16)` and `save(..., optimize=True)`. Read two or three pages yourself before uploading.
 3. **Upload each page** with `create_media` (`file` in base64, a page is far under the ~4 MB limit). The media library shows every file in one list, so name them to group and to search: `<deal> · <document> · page 03`, in a folder named after the deal or the document version. Tell the user these files carry the PDF and must not be deleted while the quote lives.
-4. **Add the html block** where the documents should print (usually just before the signature block), paste the file, and fill `HIDE` with the ids of the blocks to leave out (from `get_quotation`), `PAGES` with the page urls in order, and the screen line in the quote's language.
+4. **Add the html block** where the documents should print (usually just before the signature block), paste the file, leave `HIDE` empty and set the blocks to leave out to `media: "screen"` instead (`update_quotation_block`; a `HIDE` list written before still works), `PAGES` with the page urls in order, and the screen line in the quote's language.
 5. **Verify on the artefact**: export, then check the page count, that every page is 595 × 842 pt, that no page is blank, that each document page carries its image (`page.get_images()`), that the first and last page of every document are there, and that the signature comes after the documents. Open the client link once too: the line shows, the viewer is still there, and no page image loads (watch the network).
 
 Why it is built this way (each point measured on 06/11/2026):
@@ -46,7 +65,7 @@ Why it is built this way (each point measured on 06/11/2026):
 - **Never `loading="lazy"`.** Lazy images print as blank pages (45 blank pages measured).
 - **Size the pages in %, never in mm.** The PDF prints at about 0.8 scale: `height:270mm` came out 216 mm. `width:92%` of a full-width block gives 163 × 261 mm per page, inside the 277 mm of an A4 page with 10 mm margins.
 - **Script rules of the PDF render**: create elements through `DOC` (a shadow root has no `createElement`), export the entry function on `window` (scripts run through `new Function`) and call it at load. See **duodeal-html-block-js** → render contexts.
-- **Only hiding sections**, with no document to attach: a rule `@media print{#qv-block-<id>{display:none !important}}` in a root carrier (the first title line's `title`, or the visible `legalnotice` block's `other`) works too.
+- **Only hiding sections**, with no document to attach: `media: "screen"` on each block (« Print settings » above), no rule. A `@media print{#qv-block-<id>{display:none !important}}` rule left in a root carrier from before still works: leave it.
 
 **Limits.** The visual editor strips a block's `<script>` the first time a rep types in it: the documents would then vanish from the PDF while the screen line stays. Build and change the block through the connector, and export again after any edit. A new version of a document means new page images and a new `PAGES` list: never overwrite the pages of a signed quote.
 
@@ -66,15 +85,15 @@ what the web view uses.
 Verify on the artefact, not on the code: export the PDF and list its embedded fonts
 (`page.get_fonts()`); the brand families must appear.
 
-## Pick the paper by what the quote looks like: A4, or one page per slide
+## Pick the paper by what the quote looks like: A4, a 16:9 page, or one page per slide
 
 Decide the format before you write the rule, from what the reader sees on screen:
 
 | The quote looks like | The PDF prints | Rule |
 |---|---|---|
-| A document, a letter, a proposal with a price table, a quote built from scratch | **The deal's paper, A4 or US Letter, 10 mm margins** | none: the platform does it (`page_size` on the deal) |
-| **Slides**: a 16:9 deck, a slide-for-slide replica of a presentation, one full-width slide after another | **One page per slide, at the slide's own size** (297 × 167.5 mm for 16:9, no margin), like a PowerPoint exported to PDF | below (`dd-print-deck-16x9`) |
-| **A deck reworked into a web page** (the client's presentation turned into tabs, accordions, carousels) | **Slide-size pages too** (297 × 167.5 mm, 8 × 10 mm margins), each section starting a page, the slide images scaled to fit one page | below, "A reworked deck" |
+| A document, a letter, a proposal with a price table, a quote built from scratch | **The deal's paper, A4 or US Letter, 10 mm margins**, portrait or landscape | none: the print settings (`page_size`, `print_settings.orientation`) |
+| **Slides**: a 16:9 deck, a slide-for-slide replica of a presentation, one full-width slide after another | **One page per slide, at the slide's own size** (297 × 167.5 mm for 16:9, no margin), like a PowerPoint exported to PDF | below (`dd-print-deck-16x9`): the `slide` paper keeps 10 mm margins, so an edge-to-edge deck still needs its rule |
+| **A deck reworked into a web page** (the client's presentation turned into tabs, accordions, carousels) | **Slide-size pages too**, each section starting a page, the slide images scaled to fit one page | `page_size: "slide"` and `print_settings.frames: "flat"`, no rule; each section starts its page from inside its block (below, "A reworked deck") |
 
 The source decides: what came in as a presentation goes back out in presentation format, even
 when the web version was redesigned. The client prints it next to their own deck.
@@ -126,7 +145,7 @@ The root rule cannot reach a block's shadow DOM, so each slide carries its own b
 
 ### A reworked deck (web page built from a presentation)
 
-Same paper, but the content flows, so the page keeps margins: in the carrier, a rule with
+Same paper, but the content flows, so the page keeps margins. **Since 16/12/2026 this is two settings**: `page_size: "slide"` (297 × 167 mm, 10 mm margins) and `print_settings: {frames: "flat"}` on the deal (or on that quote only), and no rule. The section breaks and the figure widths below stay in the blocks. Quotes built before carry a rule instead: it keeps working, leave it. That rule had, in the carrier,
 `@page { size: 297mm 167.5mm; margin: 8mm 10mm; }` and, inside `@media print`: `.qv-public__body, .qv-public__content, .qv-public__content > * { gap: 0 }`,
 `[data-block-type] { break-before: page }`, `[data-block-type] > div { border: 0; border-radius: 0 }`
 and `[data-block-type="html"] > div > div { padding: 0 }` (all `!important`). Without the last two,
@@ -142,7 +161,10 @@ Inside the blocks:
 
 When the client's own document is a landscape report (a monthly investor report, a portfolio
 review: US Letter 11 × 8.5 in or A4 landscape, dense tables), print at **that size** and keep the
-content flowing, with these measured constraints:
+content flowing. **A4 or US Letter landscape with 10 mm margins is a setting**:
+`print_settings: {orientation: "landscape"}` (and `frames: "flat"` for a report that reads as one
+sheet), no rule. Write a rule only for what the settings do not give, a full-bleed cover or
+margins of the client's own, with these measured constraints:
 
 - **Same side margins on every page.** The engine lays out the whole document at one width,
   page 1's, then scales each page to fit. A full-bleed cover (`@page:first{margin:0}`) with
