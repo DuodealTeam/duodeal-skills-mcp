@@ -153,9 +153,9 @@ pricing, signature, legal notice) with little or no html around them.
 10. **html NEXT STEPS + CTA** — a short stepper → a CTA card pointing to
     the native "Accept & sign" button (French deals: « Accepter et signer ») → a **sender card**
     (the rep's real photo, name, contact)
-11. **`accept` + `signstamp`, side by side** — the signature block and its stamp always
-    ship as a pair: once signed, `accept` disappears and only `signstamp` shows the
-    signature (see the pairing rule in **duodeal-mcp-best-practices**)
+11. **`signature`** — the native signature block, alone: it shows its own stamp once signed.
+    Turn the price table's own button off (`showAcceptButton: false`). The former `accept` +
+    `signstamp` pair is only for older quotes (see **duodeal-mcp-best-practices**)
 12. **`legalnotice`** — designed legal pack (T&Cs as cards, one column by default; the
     client's wording stays verbatim)
 
