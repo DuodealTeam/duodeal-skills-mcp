@@ -12,6 +12,8 @@ Read it before you touch the paper, the page breaks or the fonts of a quote's PD
 - with the **classic price table sized for paper** (narrow number columns, the description takes the width, product photos 88 px) and **no shadows**;
 - and the **header cover as uploaded**: the dark gradient over its bottom is gone, on screen and on paper.
 
+**One section on a fresh page.** When a given block must start a page (the plan, the terms), a print rule that addresses that block still works with the platform's own breaks: `@media print { #qv-block-<block id> { break-before: page; } }`, written in a `<style>` of the legal notice block's free text (it renders in the page itself), never inside an html block, which prints in its own tree and cannot reach the page. Keep it for an explicit ask: the platform already places its own breaks, and a forced one leaves the foot of the page before it blank. Measured on 29/12/2026: six sections of one proposal each started their page, page numbers included.
+
 ## Print settings: the deal sets them, each quote can override them (since 16/12/2026)
 
 Everything a client used to need a hidden rule for is now a setting. The **deal** holds the defaults, every quote of the deal follows them, and **one quote can set its own value for any option** (a proposal in 16:9 and, in the same deal, a contract quote in A4 portrait). In the app: the gear › **Print** tab, « Settings of: the whole deal / one quote »; or a quote card's « … » › « Print settings… ». A quote with its own settings shows a printer icon on its card.

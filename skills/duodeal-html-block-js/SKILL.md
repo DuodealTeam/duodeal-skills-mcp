@@ -65,6 +65,10 @@ Two consequences to design for, not to discover later:
      `<style>` or in one the script adds.
    - **Tests that no longer work:** `document.host`, a missing `document.createElement`, `window.parent === window`,
      `matchMedia('print')` and `beforeprint`. A block relying on them prints as on screen: panels folded, buttons shown.
+     When you meet one, in a block you are about to edit or in a build script or component library of your own
+     (this skill wins over a local copy), replace it with the `readOnly` test as part of the same edit, then export
+     the PDF to check. The swap changes nothing on the client page, so it needs no question to the user; a page
+     rebuilt from an old library would bring the fault back.
    - `document.createElement` works; the parent page is out of reach, so a block cannot hide another one: set
      `media: "screen"` on that block instead.
    - What appears on scroll (`IntersectionObserver`) never appears more than 1000 px down its own block, and an
