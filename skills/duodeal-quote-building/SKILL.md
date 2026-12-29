@@ -256,6 +256,12 @@ Alternative sharing: V2 share link `https://duodeal.app/quotations/share/{shareU
 `shareLinks` entry; the connector cannot create one, and it cannot send the quote by email
 either (do it from the app).
 
+⚠️ **A quote link drafted into an email through Google's Gmail connector is stored as a
+`https://www.google.com/url?q=…` redirect**: the client sees a Google « Redirect Notice »
+before the quote, and the link stops working about a day later. Send from the app, or draft the
+email another way, then read the stored draft back and check the link is the bare
+`https://duodeal.app/…` address.
+
 ## 5bis. Take the deal out of `Draft` when you hand it over
 
 A deal created through the API is born `Draft` and stays there. `Draft` should mean **not yet sent
