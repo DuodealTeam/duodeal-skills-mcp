@@ -119,9 +119,8 @@ be `*`.
 3. upload that file to the media library,
 4. put a single `<link rel="stylesheet" href="...">` at the top of each block.
 
-Four wins at once: the bytes live in the media library and not in the quotation, the block
-stays tiny so nothing multiplies, there is **no `<style>` tag for the editor's auto-save to
-strip**, and the typography is the designer's own with no external dependency.
+Three wins at once: the bytes live in the media library and not in the quotation, the block
+stays tiny so nothing multiplies, and the typography is the designer's own with no external dependency.
 
 ⚠️ **Never build that stylesheet from the subsets embedded in the source file.** A design
 tool subsets per page: the cmap still lists every glyph, but the OUTLINE of anything unused
@@ -178,8 +177,7 @@ Four traps, all of which produce a silent wrong result:
   slides the whole column DOWN. The vertical gaps then have to be solved together, not one
   at a time, or the calibration oscillates for ever.
 
-**No media query.** They live in `<style>`, which the visual editor strips. One `clamp`
-switches instead:
+**No media query needed.** One `clamp` switches instead:
 
 ```
 clamp(<desktop>, (<threshold>px - 100vw) * 999, <stacked>)

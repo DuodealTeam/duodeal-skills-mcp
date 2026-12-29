@@ -2,8 +2,8 @@
 
 Replace the tokens `{{ACCENT}}`, `{{INK}}`, `{{MUTED}}`, `{{PAPER}}`, `{{LINE}}`,
 `{{DARK}}`, `{{FONT}}` with the values of the approved DS, and the `{{contents}}` with
-the real context. Everything is inline `style="…"` (no `<style>`: the editor strips
-them; the one exception is a print-only `<style>`, see the checklist). Every html block ends with the autoResize script and opens/closes with the same
+the real context. Everything is inline `style="…"` (a `<style>` only for what
+inline cannot do, see golden rule 1). Every html block ends with the autoResize script and opens/closes with the same
 responsive spacer, `clamp(39px,7vw,71px)`: 39 px on a phone, 71 px on a wide screen (unless
 stated otherwise; the client's own spacing wins).
 

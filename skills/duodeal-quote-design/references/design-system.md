@@ -36,13 +36,12 @@ Check the whole set on a white background AND on DARK before producing the block
   - a **`.css` hosted in the account's media library** that carries the faces, for a font
     Google Fonts does not have (the route, and why a stylesheet gets past CORS where a font
     file does not: **duodeal-deck-to-blocks** → `references/art-fonts-and-qa.md`).
-- A `<link>` is not a `<style>`: the editor does not strip it on the first rep edit.
 - Every `font-family` ends on the system stack (`-apple-system,'Segoe UI',Roboto,sans-serif`):
   it is what shows while the font loads, and wherever it cannot load.
 - What does not work:
   | Route | What happens |
   |---|---|
-  | `@font-face` in the block | needs a `<style>`, which the editor **strips** on the first rep edit |
+  | `@font-face` in the block | the PDF ignores it, and on screen the `<link>` already does the job |
   | a base64 / `data:` URI font in the block | far too heavy → the block bugs |
   | a font file uploaded as a media | fonts are **not** in the accepted MIME list (images + pdf only) |
 - **The PDF** renders each block in a shadow DOM, where a block's own font rules are ignored:
@@ -71,7 +70,7 @@ Check the whole set on a white background AND on DARK before producing the block
   (780 for dense sections such as recap/FAQ, 860 for card grids).
 - Cards: `#fff` background (or PAPER), `border:1px solid LINE`, `border-radius:14-16px`,
   padding `22px 24px` to `26px 28px`. Large CTA cards: radius 20 px.
-- **Responsive without media queries**: container
+- **Responsive with flex first**: container
   `display:flex;flex-wrap:wrap;gap:14px`, children `flex:1 1 340px` (2 columns that
   collapse to 1 on mobile) or `flex:1 1 150px;min-width:140px` (a band of 4 KPIs that
   reflows to 2×2).

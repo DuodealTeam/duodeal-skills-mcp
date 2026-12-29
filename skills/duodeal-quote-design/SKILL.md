@@ -180,14 +180,14 @@ HTML skeletons ready to adapt: [references/block-skeletons.md](references/block-
 
 ## Step 3 — Golden rules for the HTML (non-negotiable)
 
-1. **INLINE-FIRST**: **no `<style>` at all** in a delivered block, and no `@font-face` exception: the brand font comes in through a `<link>` (see the font rule in `references/design-system.md`). One exception: a **print-only** `<style>` (`@media print{…}`), such as the shadow rule of step 7bis or the deck's row-gap rule: the screen never reads it, so if the editor strips it the page is unchanged and only the PDF loses that tweak.
-   The Duodeal visual editor **strips `<style>` tags** as soon as the sales rep edits the
-   block → the whole design breaks. So: everything in `style="…"` on each element.
-2. **Responsive without media queries**: never `grid`, never `@media` — use containers
+1. **INLINE-FIRST**: `style="…"` on each element by default, and one `<style>` at the top of the
+   block for what inline cannot do: a media query, `:hover`, `::before`, a class used many times,
+   a print-only rule (step 7bis). The visual editor keeps both when the rep edits a text. The brand
+   font comes in through a `<link>` (see the font rule in `references/design-system.md`).
+2. **Responsive with flex first**: never `grid`, and `@media` only where flex is not enough — use containers
    `display:flex;flex-wrap:wrap` + children `flex:1 1 <base>px;min-width:<x>px`.
 3. **Interactivity via inline `onclick`** — no separate `<script>` for presentation. Two
-   exceptions, both at the very END of the block, after the markup (the editor deletes
-   whatever precedes the first element, so position matters more than count):
+   exceptions, both at the very END of the block, after the markup they read:
    - mandatory on EVERY html block:
      `<script>try{if(window.DuoDeal&&DuoDeal.autoResize){DuoDeal.autoResize()}}catch(e){}</script>`
    - a block that genuinely **reads the quote or collects data from the client** (a bound
@@ -255,8 +255,8 @@ Check on the LIVE quotation before delivering — one failing item = not done:
 3. Product lines carry an image when the client has product images (recommended, not
    blocking: a service business often has none): `media_ids` on the line tools, or a catalog
    line (`product_id`) that inherits the product's photos.
-4. No leftover `<style>` at all, apart from the one print-only `<style>` (mental test: if you
-   strip all `<style>` tags, the block still looks presentable).
+4. Every `<style>` rule of a block has been seen working on the client page, at phone width and
+   in the PDF.
 5. `DuoDeal.autoResize()` at the end of every html block.
 6. Recurring in the html recap, not in the native table.
 6bis. Every amount duplicated from the price table is bound to `DuoDeal`, not retyped —
@@ -275,9 +275,7 @@ Check on the LIVE quotation before delivering — one failing item = not done:
    same PDF correctly. Keep screen shadows discreet and switch them off for print: the platform already does it for the native
    blocks; an html block prints in its own root, out of that rule's reach, so a block that has a
    shadow carries the same declaration itself, at its top: `<style>@media print{*{box-shadow:none !important}}</style>`.
-   It is the one print-only `<style>` a block may carry (step 1): the screen never reads it
-   (measured: captures identical to the pixel), and if the editor strips it the PDF only goes back
-   to showing the shadows.
+   The screen never reads it (measured: captures identical to the pixel).
    Check one exported page on a Mac (or with `sips -s format png page.pdf`) before delivering.
 8. **Real visual verification**: check the rendering, then deliver both links (client + edition).
    ⚠️ **Opening the CLIENT link is recorded as a prospect visit**: the client view posts a `visit`

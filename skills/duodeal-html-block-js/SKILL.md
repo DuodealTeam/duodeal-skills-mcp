@@ -34,9 +34,8 @@ carries **no `allow` attribute**: the async clipboard API is refused, see §6 fo
 
 For everything else about blocks (types, ordering, writing them through the connector, the
 shallow-merge trap), see **duodeal-v2-blocks**. For the look of a block, see
-**duodeal-quote-design** — its inline-first rule still applies: styling stays in
-`style="…"`, and **the script goes at the END of the block, after the markup**, never
-before the first element (the visual editor deletes everything that precedes it).
+**duodeal-quote-design** — its inline-first rule still applies, and **the script
+goes at the END of the block, after the markup** it reads.
 
 ## 1. The four contexts — the one thing that breaks blocks
 
@@ -57,15 +56,21 @@ Two consequences to design for, not to discover later:
    itself inside a `change` handler prints **empty**.
 2. **Test a file field from the client link**, never from the builder preview — there,
    `uploadFile()` rejects by design ("files cannot be attached from this view").
-3. **The PDF render is not an iframe.** Each html block runs inside a **shadow root**, in the
-   page's own window, through `new Function`. So: `document.host` exists there and nowhere else
-   (a reliable "am I in the PDF?" test); `document.createElement` does not exist, create nodes
-   through `var DOC = document.createElement ? document : (document.ownerDocument || window.document)`;
-   a function declared in the script stays local, export it (`window.render = render`) and call
-   it at load; `getElementById` and `querySelector` work, scoped to the block. Images with
-   `loading="lazy"` never load there and print blank. Without these, a block that is complete on
-   the page prints empty or with placeholder text. Recipe built on this:
-   **duodeal-mcp-best-practices** → PDF export → Choose what the PDF keeps.
+3. **The PDF prints one snapshot of your block** (since 21/12/2026; the browser's own Print too). The script runs in
+   a hidden, sandboxed frame as wide as the block; once the page has been still for 300 ms (4 s at most) its HTML is
+   copied, without scripts, inline handlers or `position:fixed` elements, and that copy is printed in a shadow root. So:
+   - **`DuoDeal.readOnly` is the test.** `true` in the PDF and in the editor, `false` on the client page. Start with
+     `if (DuoDeal.readOnly) return;` whatever belongs to the live page only: folding, sliders, animations, sending.
+   - **`@media print` sets the look on paper** (hide a button, open a panel). It applies to the copy, in a static
+     `<style>` or in one the script adds.
+   - **Tests that no longer work:** `document.host`, a missing `document.createElement`, `window.parent === window`,
+     `matchMedia('print')` and `beforeprint`. A block relying on them prints as on screen: panels folded, buttons shown.
+   - `document.createElement` works; the parent page is out of reach, so a block cannot hide another one: set
+     `media: "screen"` on that block instead.
+   - What appears on scroll (`IntersectionObserver`) never appears more than 1000 px down its own block, and an
+     endless animation is caught wherever it is at 4 s: print the final state through the `readOnly` test.
+   - Images with `loading="lazy"` print blank. Fonts are declared in the root document.
+   Recipe built on this: **duodeal-mcp-best-practices** → PDF export → Choose what the PDF keeps.
 
 ## 2. Reading the quote (read-only)
 
@@ -407,8 +412,8 @@ Full working example in **[references/recipes.md](references/recipes.md)**.
   `DuoDeal.deal.displayCurrencyFormat` — `{position: "left"|"right", symbol, precision,
   separators: "space_comma"|"comma_dot"|"dot_comma"|"space_dot"}` (first part = thousands,
   second = decimals). Read it when the block shows amounts, and fall back to
-  `formatCurrency` when it is missing. Static amounts written in the HTML (what the PDF and the
-  visual editor show, since neither runs scripts) must be typed in that currency too.
+  `formatCurrency` when it is missing. Static amounts written in the HTML (what shows
+  until the script runs) must be typed in that currency too.
 - `DuoDeal.formatDate(date, intlOptions?)` — via `Intl.DateTimeFormat` in the current
   language. Takes an ISO string, a timestamp or a `Date`. Returns `''` on an invalid date.
 - `DuoDeal.autoResize()` — the iframe already resizes itself from a `MutationObserver`;
@@ -421,12 +426,12 @@ Full working example in **[references/recipes.md](references/recipes.md)**.
   box: show the first rows (about 25) and a « Show all » button that reveals the rest and calls
   `DuoDeal.autoResize()`. A horizontal `overflow-x:auto` wrapper for a wide table on a phone is fine.
 - **Collapsible content (an FAQ, details on demand).** Keep every answer in the HTML, open, and collapse it **by
-  script, in the client page only**: the visual editor runs no script, so the user can still read and edit every
-  answer there, and a PDF cannot be clicked, so it must print them all. In the script: return early in the PDF
-  (`document.host` exists there, see §1) and when `matchMedia('print').matches`; mark each question (e.g.
+  script, in the client page only**: the user must be able to read and edit every
+  answer in the visual editor, and a PDF cannot be clicked, so it must print them all. In the script: return early when
+  `DuoDeal.readOnly` is true (the PDF and the editor, see §1); mark each question (e.g.
   `data-faq-q`) and hide the element right after it; add the + marker and `role="button"`/`tabindex="0"` from the
   script, so the static page carries no dead control; toggle on click and Enter, then call `DuoDeal.autoResize()`;
-  open everything again on `window` `beforeprint` (the reader's own Print). Never `<details>`: closed, it prints
+  add `@media print` rules that show every answer and hide the markers, as a safety net. Never `<details>`: closed, it prints
   closed and hides the answers in the editor.
 
 ## 6. Copy buttons and outside services

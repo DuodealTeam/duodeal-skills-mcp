@@ -3,7 +3,7 @@
 Reference file of **duodeal-mcp-best-practices** (its section "PDF export" is the summary).
 Read it before you touch the paper, the page breaks or the fonts of a quote's PDF.
 
-**Since 15/12/2026 every proposal prints well with nothing in its content** (DUO-367): the client's "Download PDF" and the signed copy come out
+**Since 15/12/2026 every proposal prints well with nothing in its content**: the client's "Download PDF" and the signed copy come out
 
 - on the **deal's paper, A4, US Letter or a 16:9 slide**, with **10 mm margins**. The paper is a deal setting: `page_size` (`"a4"`, `"letter"` or `"slide"`) on `create_deal` / `update_deal`, « Paper » in the **Print** tab of the deal's settings in the app (« Print settings » below). A new deal takes the account's country (US Letter for the US, Canada, Mexico, the Philippines, Chile, Colombia, Venezuela, Puerto Rico; A4 elsewhere); a deal made from a template or copied keeps its source's;
 - with **no block, price row, totals box or title cut** from what follows (a native block taller than a page breaks where it must, never leaving half a page blank; a price-table section title never stays alone at the foot of a page);
@@ -14,7 +14,7 @@ Read it before you touch the paper, the page breaks or the fonts of a quote's PD
 
 ## Print settings: the deal sets them, each quote can override them (since 16/12/2026)
 
-Everything a client used to need a hidden rule for is now a setting (DUO-577). The **deal** holds the defaults, every quote of the deal follows them, and **one quote can set its own value for any option** (a proposal in 16:9 and, in the same deal, a contract quote in A4 portrait). In the app: the gear › **Print** tab, « Settings of: the whole deal / one quote »; or a quote card's « … » › « Print settings… ». A quote with its own settings shows a printer icon on its card.
+Everything a client used to need a hidden rule for is now a setting. The **deal** holds the defaults, every quote of the deal follows them, and **one quote can set its own value for any option** (a proposal in 16:9 and, in the same deal, a contract quote in A4 portrait). In the app: the gear › **Print** tab, « Settings of: the whole deal / one quote »; or a quote card's « … » › « Print settings… ». A quote with its own settings shows a printer icon on its card.
 
 | Option | Values | Default | Connector |
 |---|---|---|---|
@@ -47,27 +47,28 @@ Everything a client used to need a hidden rule for is now a setting (DUO-577). T
 
 **What prints by default**: every visible block, in page order, marketing included, except the blocks set to `media: "screen"` (« Print settings » above). And a **`pdfviewer` block prints only its title and the file name**: the document it shows on the page is **not** in the PDF (measured on a 45-page contract pack: the PDF carried the block title and the file name, nothing else). A client who signs contracts held in a viewer gets a signed PDF without the contracts.
 
-**The recipe: one html block, [assets/pdf-documents-block.html](../assets/pdf-documents-block.html).** On screen it shows one line and loads nothing else. In the PDF it hides the blocks you list, removes its own card and prints the document pages, one image per page, where the block sits. The viewer stays on the page for reading, and the signature block's `consents` keep linking to it (`termsBlockId`).
+**The recipe: one html block, [assets/pdf-documents-block.html](../assets/pdf-documents-block.html).** On screen it shows one line and loads nothing else. In the PDF the line goes and the document pages print, one image per page, where the block sits. The viewer stays on the page for reading, and the signature block's `consents` keep linking to it (`termsBlockId`).
 
 1. **Ask which sections are contractual.** A common choice: keep the parties (`header`, `contacts`), the scope and the price (the mission recap, the `pricing` block), the documents and the `signature` block; leave out the cover letter, references, FAQ, forms, next steps and any extra « Accept and sign » button blocks (`signature` in `mode: "button"`). The user decides.
 2. **Turn each PDF page into ONE image**: grey PNG, 16 levels, **110 dpi**, cropped to the page's content plus a small margin. About 55 KB a page (45 pages = 2.3 MB), sharp at reading size. With code execution: PyMuPDF `page.get_pixmap(dpi=110, colorspace=fitz.csGRAY, clip=rect)`, then Pillow `.quantize(16)` and `save(..., optimize=True)`. Read two or three pages yourself before uploading.
 3. **Upload each page** with `create_media` (`file` in base64, a page is far under the ~4 MB limit). The media library shows every file in one list, so name them to group and to search: `<deal> · <document> · page 03`, in a folder named after the deal or the document version. Tell the user these files carry the PDF and must not be deleted while the quote lives.
-4. **Add the html block** where the documents should print (usually just before the signature block), paste the file, leave `HIDE` empty and set the blocks to leave out to `media: "screen"` instead (`update_quotation_block`; a `HIDE` list written before still works), `PAGES` with the page urls in order, and the screen line in the quote's language.
+4. **Add the html block** where the documents should print (usually just before the signature block), paste the file, fill `PAGES` with the page urls in order and set the blocks to leave out of the PDF to `media: "screen"` (`update_quotation_block`), and the screen line in the quote's language.
 5. **Verify on the artefact**: export, then check the page count, that every page is 595 × 842 pt, that no page is blank, that each document page carries its image (`page.get_images()`), that the first and last page of every document are there, and that the signature comes after the documents. Open the client link once too: the line shows, the viewer is still there, and no page image loads (watch the network).
 
-Why it is built this way (each point measured on 06/11/2026):
+**A quote built before 22/12/2026 needs the new file.** The first version of the block (`dd-pdf-documents-v1`) recognised the PDF by `document.host`, which disappeared on 21/12/2026: the quote then downloads, and **signs, without its document pages**, and the blocks of its `HIDE` list print. Look for `dd-pdf-documents-v1` in the block's code, replace the code, keep `PAGES`, set each block of the old `HIDE` list to `media: "screen"`, and export again. A quote already signed keeps the PDF it was signed with.
 
-- **The block reaches the page only in the PDF.** There, an html block runs inside a shadow root (`document.host` exists) in the page's own window, so its script can add a `<style>` to the page. On screen it runs in a sandboxed iframe, `document.host` is undefined, and it touches nothing. The hiding exists on paper only.
-- **Each block prints inside `<div id="qv-block-<block id>" data-block-type="…">`.** A rule on `#qv-block-<id>` hides exactly that block, native blocks included. Block ids survive a clone (`POST /deals/clone`) and a deal created from a template, so a `HIDE` list written in a template stays valid in every deal made from it.
-- **The images are created by the script, in the PDF only.** Static `<img>` tags in a block hidden on screen still download: 90 requests for 45 pages, 3.5 MB on every visit.
+Why it is built this way (measured on 06/11/2026, and again on 22/12/2026 for the first and last points):
+
+- **The script knows the PDF by `DuoDeal.readOnly`** (true in the PDF and in the editor, false on the client page), and `@media print` swaps the line for the pages. A block no longer reaches the rest of the page, on paper or on screen: hiding another block is that block's own `media` setting.
+- **The images are created by the script, never on the client page.** Static `<img>` tags in a block hidden on screen still download: 90 requests for 45 pages, 3.5 MB on every visit.
 - **One image per page, never one tall image per document.** Four images (one per document, pages stacked) cut back into pages by the block made the export run 45 s and answer `{"error":"Failed to generate PDF"}`. One image per page worked every time.
 - **Speed (export of a 49-page quote, two runs each)**: the platform's own floor, with the documents left out, is 10.5 to 12 s. 45 pages at 150 dpi add about 5 s (15.8 s, 6.3 MB PDF); at 110 dpi about 2.5 s (13 to 14 s, 4.5 MB). Grey JPEG pages weigh three times the PNG (about 160 KB a page at 110 dpi): keep PNG. Presentation blocks cost more than document pages: the same quote with its marketing blocks printed, and no documents, took 32 s for 10 pages (one run).
 - **Never `loading="lazy"`.** Lazy images print as blank pages (45 blank pages measured).
 - **Size the pages in %, never in mm.** The PDF prints at about 0.8 scale: `height:270mm` came out 216 mm. `width:92%` of a full-width block gives 163 × 261 mm per page, inside the 277 mm of an A4 page with 10 mm margins.
-- **Script rules of the PDF render**: create elements through `DOC` (a shadow root has no `createElement`), export the entry function on `window` (scripts run through `new Function`) and call it at load. See **duodeal-html-block-js** → render contexts.
+- **The PDF is one snapshot of the block**, taken after its script has run: images the script adds are in it. See **duodeal-html-block-js** → render contexts.
 - **Only hiding sections**, with no document to attach: `media: "screen"` on each block (« Print settings » above), no rule. A `@media print{#qv-block-<id>{display:none !important}}` rule left in a root carrier from before still works: leave it.
 
-**Limits.** The visual editor strips a block's `<script>` the first time a rep types in it: the documents would then vanish from the PDF while the screen line stays. Build and change the block through the connector, and export again after any edit. A new version of a document means new page images and a new `PAGES` list: never overwrite the pages of a signed quote.
+**Limits.** Build and change the block through the connector, and export again after any edit to check the documents are still there. A new version of a document means new page images and a new `PAGES` list: never overwrite the pages of a signed quote.
 
 ## Fonts and the PDF: declare them in the ROOT document
 
@@ -137,9 +138,7 @@ The root rule cannot reach a block's shadow DOM, so each slide carries its own b
   paper with one print-only rule placed **inside the block** (a forced page break keeps the gap
   above the slide):
   `<style>@media print{[data-deck]{row-gap:0!important}}</style><div data-deck style="display:flex;flex-direction:column;row-gap:12px">…slides…</div>`.
-  This is the one `<style>` tolerated in a block, because it only exists for the PDF: if the
-  editor strips it, the PDF keeps working and only gains a thin white band at the top of each
-  slide.
+  Without it, the PDF keeps working and only gains a thin white band at the top of each slide.
 - **No `loading="lazy"`** on slide images: lazy images print blank (measured: every slide image
   missing, only the live text left).
 

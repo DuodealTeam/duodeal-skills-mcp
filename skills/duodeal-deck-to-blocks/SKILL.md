@@ -82,9 +82,8 @@ wordmarks belong in SVG, and only photographs have to stay raster. Icons, logos 
 photographs are cut individually, never as one picture of a wall or a collage.
 
 **4. Build the block in `vw`.** Every length is the source's own number divided by
-`frame_width / 100`, with a reading floor for the phone and a cap. No media query: one
-`clamp()` switches between the desktop value and the stacked value, and the visual editor
-cannot strip a `clamp` the way it strips a `<style>`.
+`frame_width / 100`, with a reading floor for the phone and a cap. No media query needed: one
+`clamp()` switches between the desktop value and the stacked value.
 
 **5. Calibrate against the slide.** This is the step that closes the gap, and skipping it
 is what makes a block "look right" while sitting 30 px out. Render the block, put the slide

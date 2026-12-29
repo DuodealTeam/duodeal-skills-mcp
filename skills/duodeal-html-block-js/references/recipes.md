@@ -4,9 +4,8 @@ Five patterns that cover most blocks. Each one **restores its state at load**, s
 identically on the client page and in the PDF. Written in ES5 style (`var`, `function`) on
 purpose: an html block is served as-is to whatever browser the buyer uses.
 
-Reminder from **duodeal-quote-design**: styling stays inline, the script goes **at the end
-of the block, after the markup** (the visual editor deletes what precedes the first
-element), and the block ends with `autoResize()`.
+Reminder from **duodeal-quote-design**: styling is inline first, the script goes **at the end
+of the block, after the markup** it reads, and the block ends with `autoResize()`.
 
 ## 1. A persisted form
 
@@ -189,14 +188,10 @@ DuoDeal.onUpdate(fill);
   standard wording (« Date of last signature ») shown without yellow.
 - **Product ticks follow the price table**: a tick is on when the product is a counted line
   (`DuoDeal.lines`), so the rep adds or removes products in the table, never in the text.
-- ⚠️ **Nothing inside the block can be clicked by the rep in the visual editor.** Visual
-  editing delivers no click to an html block's controls (a checkbox, a `<details>`, an
-  `onclick` all stay inert), and clicking an element there can **duplicate** it, which the
-  save keeps. Every choice the rep makes goes through a custom field or the price table.
-  (Measured in September 2026. On 04/11/2026 a block's range sliders responded in the editor once the block was
-  repaired: check on the account before relying on either behaviour.)
-- The editor shows the block's static placeholders; check the result in the **client
-  preview** or on the client link.
+- ⚠️ **Every choice the rep makes goes through a custom field or the price table**, never through
+  a control inside the block: a tab clicked in the visual editor changes the view while editing,
+  and nothing is saved from it (measured December 2026).
+- Check the result in the **client preview** or on the client link.
 
 ## 7. Content that follows a dropdown
 
@@ -228,8 +223,8 @@ DuoDeal.onUpdate(show);
 ## 8. A finished section folded behind an arrow
 
 A long section the reader rarely needs (answers already given, a done list) shrinks to one row that opens on a click. A
-button and a hidden panel, styled inline: a `<style>` is stripped by the editor, and a `<details>` marker cannot be hidden
-inline.
+button and a hidden panel, styled inline (a `<details>` marker cannot be hidden
+inline).
 
 ```html
 <button type="button" aria-expanded="false" onclick="fold(this)"
