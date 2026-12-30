@@ -216,6 +216,11 @@ Rules (the server checks them again on the client page):
 - A **signed** quotation is never changed. A **share link** changes only its own quotation;
   the deal link changes any visible quotation of the deal. Nothing is written from the PDF or
   the builder's « Client » preview.
+- **After signature, a block's own answers still save from the client link**, into the client's
+  record: only the quote itself is frozen. The editor opens a signed quotation only in its « Client »
+  preview, where nothing is saved and the client's answers do not show (they show on the client link
+  and in the PDF). A block the team must fill after signature is filled before signing, or from the
+  client link.
 - After a write, the data comes back through `onUpdate`: repaint there rather than by hand.
 - An amount you write yourself must not break across lines on a phone: thousands separator `\u202f` (narrow no-break space) and `\u00a0` before `€` and before `HT`, or « +22 005,00 € HT » wraps after « +22 » at 360 px.
 

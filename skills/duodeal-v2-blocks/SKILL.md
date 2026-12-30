@@ -33,6 +33,9 @@ the PDF), `"screen"` (the page only: left out of the PDF, the signed copy and th
 block. A pricing block left out of the PDF still counts in the totals. Older blocks lack the key
 (= `"all"`).
 
+A block with `visible: false` never reaches the client: the server leaves it out of the page it
+sends, not only off the screen, so its content is a safe place for internal notes and rep helpers.
+
 `data` per type — the main ones:
 
 | Type | data | Notes |
