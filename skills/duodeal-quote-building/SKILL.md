@@ -181,9 +181,12 @@ deleting a template takes the template permissions of the user's role (Administr
 default): without them every write on the template, its quotes or its lines answers **403**.
 Never edit the template itself to build a client's quote: rebuild on a new deal (step 3).
 
-⚠️ **A clone inherits the identity of its source.** The owner avatar, the quotation title (the
-YEAR!), gallery media and custom fields all travel with the copy. Audit them before showing a
-clone-based build: a photo of someone else is worse than no photo. Delivery test: *would this page
+⚠️ **A clone keeps its source's content and takes its maker as owner.** The quotation title (the
+YEAR!), gallery media and custom fields all travel with the copy. The owner does not: whoever
+duplicates a deal owns the copy (since December 2026), so the page shows that user's photo and
+name and the notifications go to them. A copy made for a colleague, or made through an API key or
+a connector signed in as someone else, gets its owner set to the person who will send it. Audit
+both before showing a clone-based build: a photo of someone else is worse than no photo. Delivery test: *would this page
 embarrass the client if they sent it tomorrow, unedited, to a real customer of theirs?* A demo
 mailbox address or the wrong person's face fails it instantly.
 
