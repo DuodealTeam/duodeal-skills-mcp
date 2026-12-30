@@ -182,7 +182,7 @@ html block, **never the native `faq` block**. 5-8 real objections from the deal:
   <!-- repeat 5-8 items -->
   <div style="background:{{PAPER}};border:1px solid {{LINE}};border-radius:14px;padding:20px 24px;margin-top:16px;text-align:center;break-inside:avoid">
     <p style="color:{{INK}};font-weight:600;font-size:16.5px;margin:0 0 6px">Another question?</p>
-    <p style="color:{{INK}};font-size:13.5px;line-height:1.7;margin:0">The <b style="color:{{ACCENT}}">comment</b> button, at the top right of this page, lets you ask {{First name}} your question directly on the proposal.</p>
+    <p style="color:{{INK}};font-size:13.5px;line-height:1.7;margin:0">The <b style="color:{{ACCENT}}">comment</b> button of the online proposal lets you ask {{First name}} your question directly.</p>
   </div>
 </div>
 <div style="height:clamp(39px,7vw,71px)" aria-hidden="true"></div>
@@ -321,6 +321,7 @@ Replace `{{NN}}` with the number of slides on two digits (`06`), in the counter 
 `onscroll` handler; repeat the `<figure>` once per item.
 
 ```html
+<style>@media print{[data-carousel]{--rail-wrap:wrap;--rail-ox:visible;--rail-ui:none;--rail-tail:0px;--slide-w:calc((100% - 12px) / 2)}}</style>
 <div style="height:clamp(39px,7vw,71px)" aria-hidden="true"></div>
 <div style="font-family:{{FONT}};max-width:860px;margin:0 auto;padding:0 18px">
   <div style="margin:0 0 20px;break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid">
@@ -351,13 +352,13 @@ Replace `{{NN}}` with the number of slides on two digits (`06`), in the counter 
 <script>try{if(window.DuoDeal&&DuoDeal.autoResize){DuoDeal.autoResize()}}catch(e){}</script>
 ```
 
-**On paper, a grid.** When printing, the block is a shadow DOM that page-level rules cannot reach,
-but CSS custom properties set on the root document are inherited inside it. The rail reads
-`var(--rail-wrap)`, `var(--rail-ox)`, `var(--rail-ui)`, `var(--rail-tail)` and `var(--slide-w)`
-inline, so add one rule to the quote's print `<style>` (the first title line of the price table,
-or the `legalnotice` block's `other` field: see the print section of
-**duodeal-mcp-best-practices**): `@media print{:root{--rail-wrap:wrap;--rail-ox:visible;--rail-ui:none;--rail-tail:0px;--slide-w:calc((100% - 12px) / 2)}}`
-(two per row; `calc((100% - 24px) / 3)` for three). Every slide then prints, the arrows do not.
+**On paper, a grid.** The PDF prints a still copy of the block that no one can swipe, and a
+page-level rule cannot reach inside it, so the block sets its own paper layout: the `<style>` on
+its first line. The rail reads `var(--rail-wrap)`, `var(--rail-ox)`, `var(--rail-ui)`,
+`var(--rail-tail)` and `var(--slide-w)` inline, and that rule gives them their print values on
+`[data-carousel]`: every slide prints, two per row (`calc((100% - 24px) / 3)` for three), the
+counter and the arrows do not. Keep the line when you adapt the skeleton; nothing else is needed
+in the quote (measured on an exported PDF, December 2026: six slides, three rows of two).
 
 **An index of colour chips instead of the counter** (a sequence of moments, one colour each): one
 `<button>` per slide holding a 6 px colour bar (14 px for the current one) and its number, the

@@ -194,6 +194,32 @@ HTML skeletons ready to adapt: [references/block-skeletons.md](references/block-
      recap, a form, a file upload, a configurator) carries its logic in that same final
      script — see **duodeal-html-block-js**. That is a micro-app, not decoration: the rule
      above bans decorative scripts, not the `DuoDeal` logic.
+3bis. **Everything that folds, slides, moves or is clicked has a paper state.** The PDF prints one
+   still copy of the block: nobody clicks, scrolls or hovers, and the inline handlers are gone. Left
+   alone, a folded panel prints closed, a row that scrolls sideways is cut at the edge of the page,
+   a moving strip is caught mid-move and a button prints as a dead button. A page-level rule never
+   reaches inside an html block, so the block carries its own paper state, in the `<style>` at its top
+   (measured on an exported PDF, December 2026):
+   - **Parts for the screen only** (arrows, a counter, « show more », a send button, a hint to
+     swipe) carry `data-screen-only`; a sentence meant for paper only carries `data-print-only`
+     and no inline `display`. One line serves both:
+     `<style>[data-print-only]{display:none}@media print{[data-screen-only]{display:none!important}[data-print-only]{display:block!important}}</style>`.
+   - **A panel folded on screen** prints open: mark it (`data-panel`) and add
+     `@media print{[data-panel]{display:block!important}}`. For an FAQ, prefer the recipe of
+     **duodeal-html-block-js** (« Collapsible content »): every answer open in the HTML, folded by
+     script on the client page only, so the rep also reads and edits them in the visual editor.
+   - **A row that scrolls sideways** (a rail, a team, a wide strip) wraps:
+     `@media print{[data-rail]{flex-wrap:wrap!important;overflow:visible!important}}`, with a
+     slide width that gives two or three per row (skeleton §10 carries it already).
+   - **An animation** stops in its first frame, whole:
+     `@media print{[data-strip]{animation:none!important;transform:none!important;flex-wrap:wrap!important;width:auto!important}}`,
+     any fading mask off (`mask-image:none`), and the copy that only exists to loop marked
+     `data-screen-only`.
+   - **When a script sets the state, or paper needs other content** (answers as text in place of
+     a form, a total written out): the script tests `DuoDeal.readOnly`, the only test that
+     works, see **duodeal-html-block-js** §1. Never `document.host`, `window.parent === window`
+     or a print media query read from the script.
+   Then export the PDF and look at each of these blocks (delivery checklist, 7bis): the screen cannot show it.
 4. **Spacing**: the same spacer at the top AND at the bottom of each html block,
    `<div style="height:clamp(39px,7vw,71px)" aria-hidden="true"></div>`: about 39 px on a phone,
    71 px on a wide screen, inside the card the platform already draws around every block
@@ -277,6 +303,8 @@ Check on the LIVE quotation before delivering — one failing item = not done:
    shadow carries the same declaration itself, at its top: `<style>@media print{*{box-shadow:none !important}}</style>`.
    The screen never reads it (measured: captures identical to the pixel).
    Check one exported page on a Mac (or with `sips -s format png page.pdf`) before delivering.
+   **Nothing interactive prints as on screen**: every fold, rail, moving strip and screen-only
+   button of the quote has its paper state (rule 3bis), seen in the exported PDF.
 8. **Real visual verification**: check the rendering, then deliver both links (client + edition).
    ⚠️ **Opening the CLIENT link is recorded as a prospect visit**: the client view posts a `visit`
    on load and a `heartbeat` every 15 s to `/api/access-sessions` (a plain server-side GET counts

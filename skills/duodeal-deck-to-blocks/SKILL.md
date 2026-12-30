@@ -155,9 +155,12 @@ memo:
   height (its wrapper `height:H;overflow:hidden`, its content `transform:translateY(-50000px)`, the
   wrapper keeping the slide's ground so the next one still peeks), give the rail that height and
   call `DuoDeal.autoResize()`; the first scroll event of the next swipe restores them.
-- ⚠️ **The PDF export runs block scripts.** It renders the blocks in the page itself, not in an
-  iframe: an unguarded fit collapses slides 2 to N on paper and only the first one prints. Start
-  the script with `if (window.parent === window) return;`.
+- ⚠️ **The PDF export runs block scripts, then prints a still copy of the block.** An unguarded
+  fit collapses slides 2 to N on paper and only the first one prints. Start the script with
+  `if ((window.DuoDeal || {}).readOnly) return;` (true in the PDF and in the editor; the only test
+  that works, **duodeal-html-block-js** §1; `window.parent === window` stopped working in
+  December 2026), and give the rail its paper layout in the block's own `<style>`
+  (**duodeal-quote-design**, rule 3bis and skeleton §10).
 - **Controls above the slides** when their heights differ (a phone always): below a slide whose
   height changes, the arrows run away from the finger after every tap.
 - **No tail spacer on 100 % slides**: the rail's "next" end test misses by the gap, and "next"
