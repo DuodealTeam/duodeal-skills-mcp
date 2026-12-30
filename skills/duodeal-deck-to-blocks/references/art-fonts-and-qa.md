@@ -117,7 +117,8 @@ be `*`.
 1. convert the extracted faces to woff2,
 2. build one `.css` carrying them as `data:` URIs,
 3. upload that file to the media library,
-4. put a single `<link rel="stylesheet" href="...">` at the top of each block.
+4. put a single `<link rel="stylesheet" href="...">` at the top of each block, right after an
+   empty `<div hidden></div>` (the block then looks the same while it is edited).
 
 Three wins at once: the bytes live in the media library and not in the quotation, the block
 stays tiny so nothing multiplies, and the typography is the designer's own with no external dependency.

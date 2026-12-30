@@ -31,9 +31,9 @@ Mandatory block ending:
   <p style="color:{{MUTED}};font-size:15px;line-height:1.75;margin:0 0 14px">{{Personalized hook: contact's first name, their context, the promise.}}</p>
   <div style="background:{{DARK}};border-radius:16px;padding:26px 28px;margin:26px 0 0;break-inside:avoid;page-break-inside:avoid">
     <h3 style="color:#fff;font-weight:800;font-size:17px;margin:0 0 14px">{{What the current situation is costing you}}</h3>
-    <div style="color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.55;padding:9px 0 9px 26px;position:relative"><span style="position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:50%;background:{{PAPER}}"></span>{{point 1}}</div>
-    <div style="color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.55;padding:9px 0 9px 26px;position:relative;border-top:1px solid rgba(255,255,255,.10)"><span style="position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:50%;background:{{PAPER}}"></span>{{point 2}}</div>
-    <div style="color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.55;padding:9px 0 9px 26px;position:relative;border-top:1px solid rgba(255,255,255,.10)"><span style="position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:50%;background:{{PAPER}}"></span>{{point 3, with a figure}}</div>
+    <div style="color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.55;padding:9px 0 9px 26px;position:relative"><span style="position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:50%;background:{{PAPER}}"></span><span style="display:block">{{point 1}}</span></div>
+    <div style="color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.55;padding:9px 0 9px 26px;position:relative;border-top:1px solid rgba(255,255,255,.10)"><span style="position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:50%;background:{{PAPER}}"></span><span style="display:block">{{point 2}}</span></div>
+    <div style="color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.55;padding:9px 0 9px 26px;position:relative;border-top:1px solid rgba(255,255,255,.10)"><span style="position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:50%;background:{{PAPER}}"></span><span style="display:block">{{point 3, with a figure}}</span></div>
   </div>
 </div>
 <div style="height:clamp(39px,7vw,71px)" aria-hidden="true"></div>
@@ -143,7 +143,7 @@ REAL testimonials from the client; otherwise a logo wall. Stars as inline SVG:
       <div>{{5 SVG stars}}</div>
       <p style="color:{{MUTED}};font-size:13.5px;line-height:1.65;margin:10px 0 12px">“{{Real quote}}”</p>
       <b style="color:{{INK}};font-size:13px;display:block">{{First name Last name}}</b>
-      <span style="color:{{MUTED}};font-size:12px">{{Job title, Company}}</span>
+      <span style="color:{{MUTED}};font-size:12px;display:block">{{Job title, Company}}</span>
     </div>
     <!-- repeat -->
   </div>
@@ -176,7 +176,7 @@ html block, **never the native `faq` block**. 5-8 real objections from the deal:
     <h2 style="color:{{INK}};font-weight:700;font-size:26px;margin:0">{{Title}}</h2>
   </div>
   <div style="background:#fff;border:1px solid {{LINE}};border-radius:14px;padding:18px 22px;margin:0 0 10px;break-inside:avoid;page-break-inside:avoid">
-    <p style="color:{{INK}};font-weight:600;font-size:14.5px;margin:0 0 7px;position:relative;padding-left:18px"><span style="position:absolute;left:0;top:6px;width:8px;height:8px;border-radius:50%;background:{{ACCENT}}"></span>{{Real objection?}}</p>
+    <p style="color:{{INK}};font-weight:600;font-size:14.5px;margin:0 0 7px;position:relative;padding-left:18px"><span style="position:absolute;left:0;top:6px;width:8px;height:8px;border-radius:50%;background:{{ACCENT}}"></span><span style="display:block">{{Real objection?}}</span></p>
     <p style="color:{{MUTED}};font-size:13.5px;line-height:1.7;margin:0;padding-left:18px">{{Concrete answer.}}</p>
   </div>
   <!-- repeat 5-8 items -->
@@ -198,7 +198,7 @@ html block, **never the native `faq` block**. 5-8 real objections from the deal:
   <div style="margin:0 0 30px;break-inside:avoid;page-break-inside:avoid">
     <div style="display:flex;gap:16px;align-items:flex-start;padding:12px 0">
       <div style="flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:{{ACCENT}};color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center">1</div>
-      <div><b style="color:{{INK}};font-size:15px;display:block">{{Approval}}</b><span style="color:{{MUTED}};font-size:13px">{{one line}}</span></div>
+      <div><b style="color:{{INK}};font-size:15px;display:block">{{Approval}}</b><span style="color:{{MUTED}};font-size:13px;display:block">{{one line}}</span></div>
     </div>
     <!-- steps 2, 3 (, 4) -->
   </div>
@@ -321,6 +321,7 @@ Replace `{{NN}}` with the number of slides on two digits (`06`), in the counter 
 `onscroll` handler; repeat the `<figure>` once per item.
 
 ```html
+<div hidden></div>
 <style>@media print{[data-carousel]{--rail-wrap:wrap;--rail-ox:visible;--rail-ui:none;--rail-tail:0px;--slide-w:calc((100% - 12px) / 2)}}</style>
 <div style="height:clamp(39px,7vw,71px)" aria-hidden="true"></div>
 <div style="font-family:{{FONT}};max-width:860px;margin:0 auto;padding:0 18px">

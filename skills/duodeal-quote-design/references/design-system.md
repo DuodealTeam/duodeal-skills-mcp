@@ -29,7 +29,8 @@ Check the whole set on a white background AND on DARK before producing the block
 
 **The client's brand font is loaded by a `<link>`; the system stack is the fallback.**
 
-- Put one `<link rel="stylesheet" href="…">` at the top of the block, pointing at either:
+- Put one `<link rel="stylesheet" href="…">` at the top of the block, right after an empty
+  `<div hidden></div>` (the block then looks the same while it is edited), pointing at either:
   - a **Google Fonts css2 URL** with `&display=swap`
     (`https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap`), when the
     brand font is there;

@@ -184,6 +184,12 @@ HTML skeletons ready to adapt: [references/block-skeletons.md](references/block-
    block for what inline cannot do: a media query, `:hover`, `::before`, a class used many times,
    a print-only rule (step 7bis). The visual editor keeps both when the rep edits a text. The brand
    font comes in through a `<link>` (see the font rule in `references/design-system.md`).
+   **Easy to edit by hand** (measured December 2026): a block whose code begins with a `<link>`, a
+   `<style>` or a `<script>` starts with `<div hidden></div>` before it, so it looks the same while
+   it is edited. And **every text has its own element**: beside an icon, an arrow or a bullet dot,
+   or under a `display:block` line, wrap it in its own `<span style="display:block">`
+   (`<a style="display:flex;gap:8px"><span style="display:block">Book a call</span><span>→</span></a>`),
+   so a click puts the cursor in it.
 2. **Responsive with flex first**: never `grid`, and `@media` only where flex is not enough — use containers
    `display:flex;flex-wrap:wrap` + children `flex:1 1 <base>px;min-width:<x>px`.
 3. **Interactivity via inline `onclick`** — no separate `<script>` for presentation. Two
