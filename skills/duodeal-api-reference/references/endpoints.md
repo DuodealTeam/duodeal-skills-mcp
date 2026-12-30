@@ -108,6 +108,7 @@ Format: `METHOD /path` — summary. **Req** = required fields; **Opt** = notable
 
 - `GET /users/me` — profile of the key + its `company` (`apiKey` is exposed here: **always mask it**; the connector's `get_current_user` replaces it with a placeholder). `GET /users`, `POST /users` (admin: `email, password` req), `PUT /users/{id}` (`language, firstName, lastName, jobTitle, active`…). DELETE user **400 if they own ≥ 1 deal** (reassign or `active:false`).
 - `/user-groups` — `name`, `permissions[]`.
+- **Which deals a group sees** (Settings › Permissions, since 14/12/2026): « View all deals » / « Edit all deals », or « View my deals » / « Edit my deals ». "My deals" means the deals the person **owns**, so before you untick "all deals" for a group, check who owns its deals: on deals owned by a shared account, the group would see none of them.
 - `/filter-views` — saved views (scope `deals|customers|quotations|products`).
 - `/pins` + `/comments/{uuid}` — pinned comments (offsetX/Y, zoneId). Public: `GET /pins/quotation/{quotationUuid}`. Deleting the **last** comment of a pin deletes the pin.
 
