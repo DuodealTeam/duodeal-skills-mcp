@@ -291,12 +291,11 @@ sent; at handoff, if you do not know whether it was, ask the user rather than mo
 - A quote is only "done" after a real visual check. **No connector tool renders the page or a
   block preview** — if you cannot look yourself, say so and ask the user to look. Never claim a
   render you have not seen.
-- ⚠️ **Opening the client link is recorded as a prospect visit.** The client view posts a `visit`
-  on load and a `heartbeat` every 15 s to `/api/access-sessions` (browser `fetch`; a plain
-  server-side GET counts nothing). Your own check then reads as a highly engaged buyer and inflates
-  the Hot Deal Score of the very deal whose re-opens drive the follow-up. There is no internal-view
-  opt-out today. Verify on the **edit link** and the **PDF export** wherever they can show it, and
-  **ask the user before opening the client view**; if you open it, say so in your delivery.
+- ⚠️ **Look at the client page without counting a visit.** From a browser that is not signed in to
+  the deal's account, opening the client link is recorded as a prospect visit and moves the Hot Deal
+  Score. Use a browser signed in to that account, or the script guard, both in
+  **duodeal-mcp-best-practices** → `references/visit-tracking.md`. With neither, check the
+  **edit link** and the **PDF export**, and ask the user to look at the page.
 
 ## T&Cs / legal notice / email templates
 

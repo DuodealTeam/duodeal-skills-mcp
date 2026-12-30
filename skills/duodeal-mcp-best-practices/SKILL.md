@@ -24,7 +24,7 @@ One failed item = redo the quote.
 3. **Every block carries a non-empty `title`** (otherwise the interface displays "html" instead of the title).
 4. **Every HTML block ends with `DuoDeal.autoResize()`** and carries no decorative `<script>`.
 5. **`builderVersion` 2 enabled**, language and currency set at deal level, without touching the account settings. A quotation from `create_quotation` is born V2; `create_deal`/`update_deal` accept no language and no currency. Check what you have on the **`builderVersion` field** in `get_quotation` (`builderVersion == 2`, **not** the mere presence of `blocks[]` — blocks can sit on a `builderVersion: 1` quote, which then opens in the old V1 editor): a V1 quote is switched with `update_quotation` `builder_version: 2`; language and currency are set through REST or in the app, saying which.
-6. **No `{{...}}` placeholder left, and no em dash in a product title**, rendering verified on the PDF export and the rendered page (not on code reading alone). ⚠️ No connector tool returns a render: look yourself, or ask the user to look and say you have not seen it. ⚠️ **But opening the CLIENT link counts as a prospect visit** (see the tracking rule below): decide with the user before you open it.
+6. **No `{{...}}` placeholder left, and no em dash in a product title**, rendering verified on the PDF export and the rendered page (not on code reading alone). ⚠️ No connector tool returns a render: look yourself, or ask the user to look and say you have not seen it. ⚠️ **Look at the client page only in a way that counts no visit** (see the tracking rule below).
 7. **The PDF comes out on the right paper, whole.** The platform prints the deal's paper (A4, US Letter or a 16:9 slide) with margins, page numbers and no section cut in two by itself, following the deal's print settings, which a quote can override: add **no** print rule. What stays yours: the paper, orientation and frames when the default is wrong (settings), the blocks left out of the PDF (`media`), titles inside html blocks, an edge-to-edge deck's pages, and looking at the PDF. See **PDF export** below.
 
 **Recommended, not blocking.** Follow the client's preference first (`DUODEAL-CONTEXT.md`, their existing quotes):
@@ -35,12 +35,13 @@ One failed item = redo the quote.
 
 ## Checking your work without polluting the prospect's statistics
 
-⚠️ **Opening the client link is recorded as a prospect visit.** The public client view posts a `visit` on load, then a `heartbeat` every 15 s, to `/api/access-sessions` (browser `fetch`; a plain server-side GET counts nothing). Your own review — open, scroll to hydrate the blocks, read each section — therefore reads as a highly engaged buyer, on the very deal whose re-opens drive the follow-up and the Hot Deal Score.
+⚠️ **Opened from a browser that is not signed in to the deal's account, the client link is recorded as a prospect visit**, and the Hot Deal Score moves. People signed in to that account are not counted: a rep previews their own proposals freely. An AI's own browser usually is not signed in, so before you look at the client page, or when a user asks how visits or the score work, read [references/visit-tracking.md](references/visit-tracking.md). To look at the page, use the line that fits:
 
-- There is **no internal-view opt-out** today: you cannot look without being counted.
-- So **tell the user before you open the client link**, and let them decide. On a real prospect's deal the honest default is not to open it.
-- The **PDF export** (`GET https://api.duodeal.app/api/public/quotations/pdf/deal/{deal_uid}/{quotation_id}`, the route behind the page's own "Download PDF" button, public, no key) and the **edit link** cost nothing on the prospect's statistics counter: use them for everything they can show.
-- If you do open the client view, keep it short and say in your delivery that one visit was recorded.
+- **A browser signed in to the deal's account**: open the client link, nothing is counted. Check the account first.
+- **A script (Playwright)**: only with the guard given there, armed before the page loads.
+- **Neither**: check the **PDF export** (`GET https://api.duodeal.app/api/public/quotations/pdf/deal/{deal_uid}/{quotation_id}`, public, no key, records nothing) and the **edit link**, and ask the user to look at the page.
+
+Read `totalVisits` (`get_deal_access_statistics`) before and after: same number, no visit counted. If one slipped through, say so in your delivery.
 
 ## Quote structure and native blocks (render contract)
 

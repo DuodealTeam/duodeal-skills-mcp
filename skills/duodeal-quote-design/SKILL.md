@@ -312,13 +312,11 @@ Check on the LIVE quotation before delivering — one failing item = not done:
    **Nothing interactive prints as on screen**: every fold, rail, moving strip and screen-only
    button of the quote has its paper state (rule 3bis), seen in the exported PDF.
 8. **Real visual verification**: check the rendering, then deliver both links (client + edition).
-   ⚠️ **Opening the CLIENT link is recorded as a prospect visit**: the client view posts a `visit`
-   on load and a `heartbeat` every 15 s to `/api/access-sessions` (a plain server-side GET counts
-   nothing). Your review then reads as a highly engaged buyer and inflates the Hot Deal Score of
-   the deal whose re-opens drive the follow-up. There is no internal-view opt-out today, so: verify
-   on the **edit link** and the **PDF export** for everything they can show, and **ask the user
-   before opening the client view** — on a real prospect's deal, the honest default is not to open
-   it, and if you do, say in your delivery that one visit was recorded. No tool returns a render and no tool returns the
+   ⚠️ **Look at the client page without counting a visit**: from a browser that is not signed in to
+   the deal's account, opening the client link is recorded as a prospect visit and moves the Hot Deal
+   Score. Use a browser signed in to that account, or the script guard, both in
+   **duodeal-mcp-best-practices** → `references/visit-tracking.md`. With neither, check the
+   **edit link** and the **PDF export**, and ask the user to look at the page. No tool returns a render and no tool returns the
    links (there is no `get_links`): rebuild them — `get_deal(id)` gives the deal `uid` →
    client link `https://duodeal.app/quotations/deal/{deal.uid}`; deal `id` + quotation `id`
    → edit link `https://duodeal.app/app/quotations/{dealId}/{quotationId}` (`/app/deals/…`
