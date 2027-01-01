@@ -103,6 +103,7 @@ Format: `METHOD /path` — summary. **Req** = required fields; **Opt** = notable
 
 - `POST /medias` — **Req**: `name, mime, folder` + `file` (base64 data URI) **or** `fromUrl`. MIME: `image/jpeg|png|gif|webp|svg+xml`, `application/pdf`. `fromUrl`: public http(s) URL only (private, loopback and link-local addresses refused, redirects included), at most 20 MB; a failed download answers **400** `Could not import fromUrl: <reason>` → download the file yourself and send it base64 as `file` (connector: `create_media`; there is **no `upload_media`** tool, nothing base64-encodes for you). Limit ~4 MB. 🚫 The base64 stops there: the quote's HTML references the media **url**, never a `data:` URI.
 - `GET|PUT|DELETE /medias/{id}` — DELETE breaks references.
+- **Use the `url` the API returns, as it is.** Its domain can change (`cdn.media.duodeal.app` on new uploads since October 2026, an `amazonaws.com` address before): never rebuild a media address, and never make a script accept one fixed domain only. An existing quote may still show an image on the older address; if the image loads, leave it.
 
 ## Users / User Groups / Filter Views / Pins
 
