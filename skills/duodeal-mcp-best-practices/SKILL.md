@@ -31,6 +31,7 @@ One failed item = redo the quote.
 
 - A cover in the native header.
 - A named person as the sender (name, job title, real photo) rather than the company or a generic account.
+- **Internal comments off before sending.** Every reader of the client link sees every comment thread: a pin has no resolved or internal state. Before the page goes out, read `list_quotation_pins`, show the user their team's notes and, on their yes, delete those with `delete_comment` (it cannot be undone; deleting a pin's last comment deletes the pin). The client's own comments stay.
 - An image on product lines when the client has product images, square and centered, on the media of the LINE. A service business often has none: a line without an image is fine. A line created with `product_id` gets the catalog product's photos by itself; any other line takes `media_ids` (array of media ids) on `create_quotation_line` / `update_quotation_line` / `add_quotation_lines`, after `create_media` if the file is not in the library yet. A product's own photos: `media_ids` on `create_product`/`update_product`.
 
 ## Checking your work without polluting the prospect's statistics
